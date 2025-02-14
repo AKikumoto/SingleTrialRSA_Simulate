@@ -1,7 +1,7 @@
-# SingleTrial Decoding/Encopding RSA
+# SingleTrial RSA
 this repository contains several scripts simulation single-trial RSA introduced in Kikumoto & Mayr, 2020, PNAS
 
-# Simulation1: expanded space solution for possible false positives
+# Simulating single-trial RSA method from the design (RSA models)
 As discussed in Kikumoto, Sameshima & Mayr, 2022, PsychScience (in the Supplementary Information), when the RSA model of interest (e.g., conjunction) is equivalent to the target label for decoding, 
 this method could generate false positives. Such false positive results tend to occur when multiple lower substitute representations (e.g., stimulus, response, and rule) co-exist. 
 
@@ -14,5 +14,6 @@ Conjunction_Simulate_F_Expand(4rules).R applies this logic to Exp.2 of Kikumoto 
 In addition, the second regression step could be performed using Mahalanobis distance instead of probabilities (note that original papers used logit transformed probabilities). If linear discriminant analysis is used in the first step, taking a log of probabilities is closely related to Mahalanobis distance: https://scikit-learn.org/stable/modules/lda_qda.html#lda
 
 
-# Simulation2: comparison to encoding approach
+# 
+# Comparison to encoding approach
 WIP
