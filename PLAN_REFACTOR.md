@@ -67,6 +67,7 @@ README.md の表「Where the w_SCRIPTS files went」に同じ。55ファイル�
 - Conj_Sim_Envs.R と lib_R/conj_simulation_lib.R は180行ずつの近いコピーで、sort_decode の引数が違う
 - seed を set している script が見当たらない(読んだ範囲で)
 - GitHub 版(2024-09)と w_SCRIPTS 版(2025)で、Expand の2本と CONJ/、PTSRCONJ_E/ が違う。新しい方を採った。古い方は履歴にある
+- ブランチ mcf(Michael Freund、2024-07、3コミット、未merge)に関数版(utils.R、params.R、example.R。RSA と encoding の比較)がある。取り込まない(PI、2026-10-07)。ブランチはそのまま
 - 出力(<sess>_simulatedDimScore.rds)は作業フォルダに書かれ、古いものは残っていない
 
 ## External dependencies

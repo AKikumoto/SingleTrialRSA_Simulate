@@ -103,7 +103,7 @@ git. No output was kept in the old folder.
 | | |
 |---|---|
 | Slug | `proj_rsa_sim`: the Notion tag; no Slack channel, no Box folder |
-| GitHub | https://github.com/AKikumoto/SingleTrialRSA_Simulate (private): this folder's repository, with the history of the 2023 to 2025 copy of the scripts that lived there |
+| GitHub | https://github.com/AKikumoto/SingleTrialRSA_Simulate (private; `SingleTrial_DecodeEncode_RSA` until 2026-10-06): this folder's repository, with the history of the 2023 to 2025 copy of the scripts that lived there. Its branch `mcf` (Michael Freund, 2024-07, three commits, never merged) holds a function-based rewrite (`utils.R`, `params.R`, `example.R`: simulation of single-trial RSA against an encoding approach); left as it is, not merged (PI, 2026-10-07) |
 | Notion | https://app.notion.com/p/3f14e7ead438819fb4adef829d253bc5 |
 | IRB | None: simulation, no participants |
 | Run package | None: this project runs no task. The lab's reference copy is `CFDLab_projects/resources/Simulation/SingleTrialRSA/` |
