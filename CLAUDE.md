@@ -75,7 +75,7 @@ foreach, doMC, doParallel, scales, forcats, stringr, psych, lazyeval, caret and 
   kept as the earlier versions, not run.
 - `Conj_Sim_Envs.R` and the lab's `lib_R/conj_simulation_lib.R` are near-copies with one
   differing signature; do not "fix" one to match the other without the PI.
-- The repository is `AKikumoto/SingleTrial_DecodeEncode_RSA` (private); its history holds
+- The repository is `AKikumoto/SingleTrialRSA_Simulate` (private); its history holds
   the 2024 copies of the scripts at the root, before the project layout.
 
 ## Required reading

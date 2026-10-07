@@ -25,7 +25,7 @@ w_SCRIPTS/P.MethodTest/SingleTrial_DecodeEncode_RSA_Simulate を、このproject
 - slug: proj_rsa_sim(Notionのページ「Single-trial RSA simulation」を新しく作った)
 - 置き場所: w_PROJECTS/P.MethodTest/proj_rsa_sim/
 - 主な解析言語: R
-- GitHub の AKikumoto/SingleTrial_DecodeEncode_RSA(private、2023〜2025の16コミット)をこのフォルダのリポジトリにする。履歴は残し、新しい配置と2025年版のscriptをその上にコミットする(PI、2026-10-06)
+- GitHub の AKikumoto/SingleTrialRSA_Simulate(private、2023〜2025の16コミット)をこのフォルダのリポジトリにする。履歴は残し、新しい配置と2025年版のscriptをその上にコミットする(PI、2026-10-06)
 - 課題は無い。rigにもBoxにも置かない
 - model set のフォルダは script の隣(analysis/)に、名前そのままで置く(scriptが file.path(Dir_HERE, "<MODEL>") で探すため)
 - ラボの参照用コピーは CFDLab_projects/resources/Simulation/SingleTrialRSA/(analysis/ と同じ内容)

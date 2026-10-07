@@ -103,7 +103,7 @@ git. No output was kept in the old folder.
 | | |
 |---|---|
 | Slug | `proj_rsa_sim`: the Notion tag; no Slack channel, no Box folder |
-| GitHub | https://github.com/AKikumoto/SingleTrial_DecodeEncode_RSA (private): this folder's repository, with the history of the 2023 to 2025 copy of the scripts that lived there |
+| GitHub | https://github.com/AKikumoto/SingleTrialRSA_Simulate (private): this folder's repository, with the history of the 2023 to 2025 copy of the scripts that lived there |
 | Notion | https://app.notion.com/p/3f14e7ead438819fb4adef829d253bc5 |
 | IRB | None: simulation, no participants |
 | Run package | None: this project runs no task. The lab's reference copy is `CFDLab_projects/resources/Simulation/SingleTrialRSA/` |
@@ -128,7 +128,7 @@ nothing else.
 |---|---|
 | `w_Simulation_DecodeRSA/*.R` (seven scripts) | `analysis/`; `Conjunction_Simulate.R` and `Conjunction_Simulate_F.R` in `analysis/z_old/`; `Conjunction_Simulate_F_Expand(3rules).R` and `(4rules)` are `_Expand_3rules.R`, `_Expand_4rules.R` |
 | `.Rhistory` (four) | Deleted |
-| GitHub `SingleTrial_DecodeEncode_RSA` (2024 copies of the four `Conjunction_Simulate*.R`, `CONJ/`, `CONJ_E/`, `PTSRCONJ/`, `PTSRCONJ_E/`, `README.md`, `testing_multiclass.R`) | Its history is this repository's; the newer w_SCRIPTS versions replaced the scripts and the two model sets that differed (`CONJ/`, `PTSRCONJ_E/`); `testing_multiclass.R` is in `analysis/`; the README's science is in this README and in `protocol/DESIGN_proj_rsa_sim.md` |
+| GitHub `SingleTrialRSA_Simulate` (then `SingleTrial_DecodeEncode_RSA`) (2024 copies of the four `Conjunction_Simulate*.R`, `CONJ/`, `CONJ_E/`, `PTSRCONJ/`, `PTSRCONJ_E/`, `README.md`, `testing_multiclass.R`) | Its history is this repository's; the newer w_SCRIPTS versions replaced the scripts and the two model sets that differed (`CONJ/`, `PTSRCONJ_E/`); `testing_multiclass.R` is in `analysis/`; the README's science is in this README and in `protocol/DESIGN_proj_rsa_sim.md` |
 | `w_Simulation_DecodeRSA/<MODEL>/` (seven model-set folders) | `analysis/<MODEL>/`, same names, beside the scripts because they find them with `file.path(Dir_HERE, "<MODEL>")` |
 
 `task/` and `data/` are empty: this project runs no task and has no raw data.
