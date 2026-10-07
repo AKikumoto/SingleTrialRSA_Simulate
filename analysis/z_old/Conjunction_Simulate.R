@@ -11,8 +11,8 @@ rm(list = ls(all = TRUE))
 
 #Setting up directory
 # Dir_M<-dirname(file.choose())# pick whichever file of RSA.txt model
-Dir_R <- path.expand("~/Dropbox/w_ONGOINGRFILES/w_OTHERS")
-Dir_M <- path.expand("~/Dropbox/w_SCRIPTS/P.HAL2017/HAL2017_BI/DataAnalysis/R/w_Simulation")
+Dir_M <- getwd()  # run with analysis/ as the working folder
+source(file.path(Dir_M, "configs", "paths.R"))  # sets Dir_R, the lab's lib_R
 
 # Load libraries
 library(data.table)
@@ -29,10 +29,8 @@ library(lazyeval)
 library(caret)
 
 # Source Files
-setwd(Dir_R)
-source('basic_lib.R')
-setwd(Dir_M)
-source('Conj_Sim_Envs.R')
+source(file.path(Dir_R, "basic_lib.R"))
+source(file.path(Dir_M, "Conj_Sim_Envs.R"))
 
 # --------------------------------
 # Simulation settings

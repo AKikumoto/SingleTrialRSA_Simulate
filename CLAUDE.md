@@ -1,0 +1,122 @@
+# proj_rsa_sim (Single-trial RSA simulation): Agent Instructions
+
+Project-specific rules for AI agents and human contributors working in this repository.
+
+## Hard rules
+
+These hold whatever the task. The lab-wide ones (no participant names or IDs in git, no
+personal data, `uv` not `pip`, no `git checkout` without being asked) arrive through the
+global `~/.claude/CLAUDE.md`; these are the ones a code project adds.
+
+1. **Never invent an answer.** Where no usable result, answer key, or reference exists, say
+   so rather than filling the gap with something plausible. It will be graded, published,
+   or built on.
+2. **State what you verified.** Do not describe anything as checked against the code or
+   the data unless you ran it, and say what you ran.
+3. **Never edit the libraries from here.** `basic_lib.R` and `basic_theme.R` are the lab's
+   `resources/lib_R/` (parent: the PI's `w_ONGOINGRFILES/w_OTHERS/`). `Conj_Sim_Envs.R` is
+   this project's own and may be edited here.
+4. **Never modify the model sets** (`analysis/<MODEL>/*_M.txt`): they define the
+   simulations. A new model set is a new folder.
+5. **Never commit build products** (`.rds` outputs, rendered figures over a few MB).
+   `.gitignore` covers them; if it does not, fix `.gitignore` in the same commit.
+6. **Never bypass a hook.** No `--no-verify`, no override variables.
+
+## Provenance and pinning
+
+- **Every results directory carries a `PROVENANCE.md`**: what was run, from which commit of
+  this project and which `lib_R` commit, on what date, by whom, and what was verified
+  against what. A results directory without one is unverified.
+- **Working documents carry front matter** with `status:` (draft, verified, ready) and
+  `verified: <date>, against <what>`, so the next reader can tell how old the claim is.
+
+## Project context
+
+### Purpose
+
+Read [README.md](README.md) first: what the simulation asks, the scripts and their model
+sets, the layout and how they run are there and are not repeated here. This file adds what
+an agent needs to work in the folder. The project moved here from `w_SCRIPTS` on 2026-10-06;
+the remaining migration steps (paths into `analysis/configs/`, one run end to end) are in
+`PLAN_REFACTOR.md`.
+
+### Entry point
+
+None single: each `analysis/*_Simulate*.R` is one run of one model set, with its settings at
+the top. `SimonTask_Simulate.R` is the most recent (2025-10).
+
+### Package structure
+
+- `analysis/Conj_Sim_Envs.R` the local functions: model loading, data generation, decoding, RSA fit
+- `analysis/*_Simulate*.R` the simulations, one per model set; `analysis/z_old/` the two earlier versions
+- `analysis/<MODEL>/` the RSA model matrices (inputs, tracked)
+- `analysis/configs/` shared infrastructure: `paths.R` (where `lib_R` is; `paths_local.R` untracked)
+- `../../../w_LABWORKS/PI/CFDLab_projects/resources/lib_R/` the libraries, outside this repository
+
+### Data
+
+- Inputs are the model matrices under `analysis/`; there is no raw data and `data/` is empty
+- `analysis/derivatives/` is empty: the old folder kept no output, so there is nothing to
+  match (`PLAN_REFACTOR.md`); new runs write there with a `PROVENANCE.md`
+
+### Environment
+
+R (version not recorded; the scripts ran 2020 to 2025) with data.table, tidyverse, broom,
+foreach, doMC, doParallel, scales, forcats, stringr, psych, lazyeval, caret and rstudioapi.
+`doMC` is macOS/Linux only.
+
+### Known constraints
+
+- Every script is run with `analysis/` as the working folder (`Dir_HERE <- getwd()`); a clone
+  needs `analysis/configs/paths_local.R` pointing at a `CFDLab_projects/resources/lib_R`. No
+  script has yet been run to the end from here (`PLAN_REFACTOR.md`, B2).
+- `analysis/z_old/Conjunction_Simulate.R` and `Conjunction_Simulate_F.R` point at model folders
+  (`CONJ_v2`, `CONJ_v1`) that are not in the project (`info/CONFIG_proj_rsa_sim.md`); they are
+  kept as the earlier versions, not run.
+- `Conj_Sim_Envs.R` and the lab's `lib_R/conj_simulation_lib.R` are near-copies with one
+  differing signature; do not "fix" one to match the other without the PI.
+- The repository is `AKikumoto/SingleTrial_DecodeEncode_RSA` (private); its history holds
+  the 2024 copies of the scripts at the root, before the project layout.
+
+## Required reading
+
+Read every README before making any change:
+
+- [README.md](README.md)
+- [PLAN_REFACTOR.md](PLAN_REFACTOR.md), while the migration lasts
+- `CFDLab_projects/resources/lib_R/README_lib_R.md`, outside this repository
+
+There is no `PROVENANCE.md` under `analysis/derivatives/` yet.
+
+Before writing or changing any code, have agent-infra's `packages.md` and
+`code-style-short.md` in context (PI, 2026-10-06). The lab's SessionStart hook prints both
+in any project folder; if this session did not start with them, read them from
+`~/agent-infra/agent_docs/` first.
+
+## Architectural rules
+
+### Broad guidelines
+
+- Locate concerns where they belong
+- Enforce ownership and interface design
+- Avoid indirection and never duplicate
+- Access content by owner
+- Limit subpackage surface area
+
+### Configuration localizes in `analysis/configs/`
+
+- This machine's paths live in `analysis/configs/paths_local.*`, untracked
+- Scripts read paths from there; no absolute path in a script
+
+## Anti-patterns
+
+### Resist structural growth
+
+- Do not create new top-level directories without approval
+- Do not introduce compatibility layers or change interfaces
+- Do not store configuration choices with code
+
+### Centralize, do not duplicate
+
+- Do not duplicate and modify existing functions
+- Change signatures or configurations to configure

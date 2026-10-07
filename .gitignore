@@ -1,0 +1,33 @@
+# Data never lives in git: Box holds it, and data/ here is a copy of the sessions needed
+data/*
+!data/.gitkeep
+*.eeg
+*.vhdr
+*.vmrk
+*.edf
+
+# Copies of what is written on Box, refreshed together with data/
+protocol/RUNSHEET_*.md
+info/SYNC_*.md
+
+# Intermediate data the code can rebuild, and trial and error; each folder's PROVENANCE.md
+# (what was run and what it was checked against) is tracked
+analysis/derivatives/**
+!analysis/derivatives/**/
+!analysis/derivatives/.gitkeep
+!analysis/derivatives/**/PROVENANCE.md
+analysis/scratch/*
+!analysis/scratch/.gitkeep
+
+# This machine's paths
+analysis/configs/paths_local.*
+
+# OS, editors, interpreters
+.DS_Store
+Thumbs.db
+.vscode/
+*.asv
+__pycache__/
+.venv/
+.Rhistory
+.RData

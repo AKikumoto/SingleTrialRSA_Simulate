@@ -1,4 +1,4 @@
-# Conjunction_Simulate expanded space
+# Conjunction_Simulate
 # simulating regression parts (data generated from RSA models)
 # =============================================================
 #Removing evrything from workspace
@@ -7,8 +7,8 @@ rm(list = ls(all = TRUE))
 
 #Setting up directory
 # Dir_RSAMODEL<-dirname(file.choose())# pick whichever file of RSA.txt model
-Dir_HERE<-dirname(rstudioapi::getSourceEditorContext()$path)
-Dir_RSAMODEL<-file.path(Dir_HERE,"PTSRCONJ_E")
+Dir_HERE <- getwd()  # run with analysis/ as the working folder
+Dir_RSAMODEL<-file.path(Dir_HERE,"CONJ_v1")
 
 # Load libraries
 library(data.table)
@@ -32,7 +32,7 @@ method<-'pda';
 formula<-as.formula(paste('LABEL ~ .'))
 metric<-"Accuracy";
 control<-trainControl(method="repeatedcv",
-                      number=5,repeats=10,p=0.75,
+                      number=2,repeats=8,p=0.75,
                       selectionFunction = "oneSE",
                       classProbs=TRUE,allowParallel=TRUE,savePredictions=TRUE)
 
@@ -51,33 +51,30 @@ for (m in 1:length(mlist)){assign(gsub(".txt","",mlist)[m],mL[[m]])}
 
 # Hypothetical units
 mL_S<-lapply(mL,function(x){x<-x/x;x[is.nanM(x)]<-0;x});# put all units in a same range of activation
-names(mL_S)<-c("ODDEVEN","RESP","RSRCCONJ","RSRCONJ","RULE","SRCONJ","STIM")
+names(mL_S)<-c("CONJ","RESP","RULE","STIM")
 for (v in names(mL_S)){names(mL_S[[v]])<-print(paste0(v,"_",names(mL_S[[v]])))}
 
 #======================================================================================================
 # Generate data using hypothetical units (12 units for each feature = 48 units)
 #======================================================================================================
-registerDoMC(6);i<-1
-ntrial<-2000
-ncontext<-dim(RESP_M)[1];
+registerDoMC(6);
+ntrial<-480
+ncontext<-dim(CONJ_M)[1];
 ds<-data.table(LABEL=rep(1:ncontext,1,ntrial))
-
-i<-1
 
 r<-foreach(i=1:ntrial) %dopar%{
   # 12 hypothetical units (V1~V12) for each feature
   cl <- ds$LABEL[i] #cl <- sample(ds$LABEL,1);# permutation test
-  rule_s <- mL_S[["RULE"]][cl,] + rnorm(ncontext,0,0.5); 
-  stim_s <- mL_S[["STIM"]][cl,] + rnorm(ncontext,0,0.5);
-  resp_s <- mL_S[["RESP"]][cl,] + rnorm(ncontext,0,0.5);
-  oddeven_s <- mL_S[["ODDEVEN"]][cl,] + rnorm(ncontext,0,0.5);
-  conj_low_s <- mL_S[["SRCONJ"]][cl,] + rnorm(ncontext,0,0.5);
-  conj_med_s <- mL_S[["RSRCONJ"]][cl,] + rnorm(ncontext,0,0.5);
-  conj_high_s <- mL_S[["RSRCCONJ"]][cl,] + rnorm(ncontext,0,0.5);
-  noise <- data.table(t(rnorm(ncontext,0,1.5)));
+  rule_s <- mL_S[["RULE"]][cl,] + rnorm(ncontext,0,.5);# runif(ncontext,min=0,max=1)
+  stim_s <- mL_S[["STIM"]][cl,] + rnorm(ncontext,0,.5);# runif(ncontext,min=0,max=1)
+  resp_s <- mL_S[["RESP"]][cl,] + rnorm(ncontext,0,.5);# runif(ncontext,min=0,max=1)
+  conj_s <- mL_S[["CONJ"]][cl,] + rnorm(ncontext,0,.2);# runif(ncontext,min=0,max=1)
+  noise <- data.table(t(rnorm(ncontext,0,1)));
   #noise <- data.table(t(runif(ncontext,min=0,max=1)));
   names(noise) <- paste0("NOISE_",names(noise)) 
-  obs <- cbind(rule_s,stim_s,resp_s,oddeven_s,conj_low_s,noise); # signal (Adjust this part!)
+  
+  # Signal (Adjust this part!)
+  obs <- cbind(rule_s,resp_s,noise); 
 }
 
 ds <- cbind(ds,bind_rows(r))
@@ -114,7 +111,6 @@ pred[,PP:=psych::logit(PP)]
 # RSA
 #======================================================================================================
 # Simulate n times
-cc<-1
 clist <-unique(pred$obs)
 
 results<-
@@ -123,19 +119,16 @@ results<-
     predF<-data.table::dcast(d,castF1, value.var="PP")
     
     # Random model
-    #RAND_M <- CONJ_M[sample.int(nrow(CONJ_M)),]
+    RAND_M <- CONJ_M[sample.int(nrow(CONJ_M)),]
     
     # This part could be more abstract with "eval" 
     # TSCONJ (Rule x Resp/Stim) with CJ RT control
     predF$RULE_RSA<-RULE_M[,cc];#RULE MODEL
-    predF$STIM_RSA<-STIMPOS_M[,cc];#STIM MODEL
+    predF$STIM_RSA<-STIM_M[,cc];#STIM MODEL
     predF$RESP_RSA<-RESP_M[,cc];#RESP MODEL
-    predF$ODDEVEN_RSA<-ODDEVEN_M[,cc];#ODDEVEN MODEL
-    predF$SRCONJ_RSA<-SRCONJ_M[,cc];#stim-resp conjunction
-    predF$RSRCONJ_RSA<-RSRCONJ_M[,cc];#rule-stim-resp MODEL
-    predF$RSRCCONJ_RSA<-RSRCCONJ_M[,cc];# highest level (should be biased)
-    #predF$CTR_RSA<-RAND_M[,cc];#RANDOM MODEL
-    dvIdx<-grepl("CLASS|*._RSA$",names(predF))
+    predF$CONJ_RSA<-CONJ_M[,cc];#CONJ MODEL
+    predF$CTR_RSA<-RAND_M[,cc];#RANDOM MODEL
+    dvIdx<-grepl("CLASS|RULE_RSA|STIM_RSA|RESP_RSA|CONJ_RSA|CTR_RSA",colnames(predF))
     
     # Regression all trials at once (but individually)!
     Y<-as.matrix(predF[,which(!dvIdx),with=FALSE]);#DVs(this indexing takes time...)
@@ -161,12 +154,11 @@ rr<-data.table(do.call(rbind,results))
 describeBy(rr$tvalue,rr$vars)
 
 # Plot
-quartz(width=7,height=7)
+quartz(width=5,height=6)
 ggplot(rr, aes(x=tvalue,group=vars)) + 
   geom_vline(xintercept = 0)+
-  facet_wrap(~vars,strip.position="top") + 
+  facet_wrap(~vars) + 
   #coord_cartesian(xlim=c(-10,10),ylim=c(1,500))+
   xlab("t-values")+
-  geom_histogram(binwidth=0.2,color="black", fill="white")+
-  theme(strip.text = element_text(size=10))
+  geom_histogram(binwidth=0.2,color="black", fill="white")
 
