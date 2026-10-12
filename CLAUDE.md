@@ -30,6 +30,19 @@ global `~/.claude/CLAUDE.md`; these are the ones a code project adds.
 - **Working documents carry front matter** with `status:` (draft, verified, ready) and
   `verified: <date>, against <what>`, so the next reader can tell how old the claim is.
 
+## Figures
+
+The lab's rules for every figure, panel and plot are
+[projects/project_start_and_end.md, Figures](https://github.com/AKikumoto/CFDLab_projects/blob/main/projects/project_start_and_end.md#figures)
+in CFDLab_projects: one function per panel, writing the panel and its numbers; composition only
+in `compile_figures.R`; ggplot2 unless a reason is given, and numbers computed in MATLAB or
+Python are drawn in R from their csv, what ggplot2 cannot draw being placed as an image panel;
+no HTML and no saved notebook outputs; PDF, a 1500 px PNG preview and a Markdown index are what
+a figure travels in, Quarto to PDF for a report (PI, 2026-10-11).
+Here only what is this project's: panel functions in `analysis/figures/`, the theme in
+`analysis/figures/theme.R` (`theme_bwL()` from lib_R until the lab's style sheet exists), the
+compiled figures and the index in `manuscripts/figures_stats/`.
+
 ## Project context
 
 ### Purpose
