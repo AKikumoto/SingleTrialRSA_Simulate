@@ -33,7 +33,7 @@ global `~/.claude/CLAUDE.md`; these are the ones a code project adds.
 ## Figures
 
 The lab's rules for every figure, panel and plot are
-[lab/project_start_and_end.md, Figures](https://github.com/AKikumoto/CFDLab_projects/blob/main/lab/project_start_and_end.md#figures)
+[reference/project_start_and_end.md, Figures](https://github.com/AKikumoto/CFDLab_projects/blob/main/reference/project_start_and_end.md#figures)
 in CFDLab_projects: one function per panel, writing the panel and its numbers; composition only
 in `compile_figures.R`; ggplot2 unless a reason is given, and numbers computed in MATLAB or
 Python are drawn in R from their csv, what ggplot2 cannot draw being placed as an image panel;
