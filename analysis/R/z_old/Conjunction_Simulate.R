@@ -30,7 +30,7 @@ library(caret)
 
 # Source Files
 source(file.path(Dir_R, "basic_lib.R"))
-source(file.path(Dir_M, "Conj_Sim_Envs.R"))
+source(file.path(Dir_M, "R", "Conj_Sim_Envs.R"))
 
 # --------------------------------
 # Simulation settings
@@ -49,7 +49,7 @@ names(axisALL) <- c("noise_u","nobs")
 # --------------------------------
 # Load RSA Models and base units
 # --------------------------------
-g(mL, uL)  %=%  loadModel_Units(file.path(Dir_M,"CONJ_v2"))
+g(mL, uL)  %=%  loadModel_Units(file.path(Dir_M,"configs","rsa_models","CONJ_v2"))
 # g(mL, uL) %=% preprop_decode(ds_bl,ds_eeg,prepSet)
 
 # --------------------------------

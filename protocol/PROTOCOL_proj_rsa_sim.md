@@ -13,8 +13,8 @@ None: no session.
 
 ## Data
 
-Inputs: the model-set folders under `analysis/`, each a set of `*_M.txt` RSA model matrices
-read by `loadModel_Units()` in `Conj_Sim_Envs.R`: `CONJ/` (4 files), `CONJ_E/` (6),
+Inputs: the model-set folders under `analysis/configs/rsa_models/`, each a set of `*_M.txt` RSA model matrices
+read by `loadModel_Units()` in `analysis/R/Conj_Sim_Envs.R`: `CONJ/` (4 files), `CONJ_E/` (6),
 `PTSRCONJ/` (5), `PTSRCONJ_E/` (7), `SIMON/` (5), `TDSCONJ/` (10), `TSNCONJ/` (7). They are
 tracked in git.
 

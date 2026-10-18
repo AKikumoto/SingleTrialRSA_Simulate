@@ -16,7 +16,7 @@ global `~/.claude/CLAUDE.md`; these are the ones a code project adds.
 3. **Never edit the libraries from here.** `basic_lib.R` and `basic_theme.R` are the lab's
    `resources/lib_R/` (parent: the PI's `w_ONGOINGRFILES/w_OTHERS/`). `Conj_Sim_Envs.R` is
    this project's own and may be edited here.
-4. **Never modify the model sets** (`analysis/<MODEL>/*_M.txt`): they define the
+4. **Never modify the model sets** (`analysis/configs/rsa_models/<MODEL>/*_M.txt`): they define the
    simulations. A new model set is a new folder.
 5. **Never commit build products** (`.rds` outputs, rendered figures over a few MB).
    `.gitignore` covers them; if it does not, fix `.gitignore` in the same commit.
@@ -39,9 +39,10 @@ in `compile_figures.R`; ggplot2 unless a reason is given, and numbers computed i
 Python are drawn in R from their csv, what ggplot2 cannot draw being placed as an image panel;
 no hand-written HTML and no saved notebook outputs; PDF, a 1500 px PNG preview and a Markdown index are what
 a figure travels in, Quarto to PDF for a report (PI, 2026-10-11).
-Here only what is this project's: panel functions in `analysis/figures/`, the theme in
-`analysis/figures/theme.R` (`theme_bwL()` from lib_R until the lab's style sheet exists), the
-compiled figures and the index in `manuscripts/figures_stats/`.
+Here only what is this project's: panel and table functions in `analysis/plot/`, the theme in
+`analysis/plot/theme.R` (`theme_bwL()` from lib_R until the lab's style sheet exists), the
+compiled figures and the indexes in `manuscripts/figures_stats/`, the panels and tables in
+`manuscripts/figures_stats/sim/`.
 
 ## Project context
 
@@ -51,26 +52,27 @@ Read [README.md](README.md) first: what the simulation asks, the scripts and the
 sets, the layout and how they run are there and are not repeated here. This file adds what
 an agent needs to work in the folder. The project moved here from `w_SCRIPTS` on 2026-10-06;
 the remaining migration steps (paths into `analysis/configs/`, one run end to end) are in
-`PLAN_REFACTOR.md`.
+`scratch/PLAN_REFACTOR.md`.
 
 ### Entry point
 
-None single: each `analysis/*_Simulate*.R` is one run of one model set, with its settings at
+None single: each `analysis/R/*_Simulate*.R` is one run of one model set, with its settings at
 the top. `SimonTask_Simulate.R` is the most recent (2025-10).
 
 ### Package structure
 
-- `analysis/Conj_Sim_Envs.R` the local functions: model loading, data generation, decoding, RSA fit
-- `analysis/*_Simulate*.R` the simulations, one per model set; `analysis/z_old/` the two earlier versions
-- `analysis/<MODEL>/` the RSA model matrices (inputs, tracked)
+- `analysis/R/Conj_Sim_Envs.R` the local functions: model loading, data generation, decoding, RSA fit
+- `analysis/R/*_Simulate*.R` the simulations, one per model set; `analysis/R/z_old/` the two earlier versions
+- `analysis/configs/rsa_models/<MODEL>/` the RSA model matrices (inputs, tracked)
 - `analysis/configs/` shared infrastructure: `paths.R` (where `lib_R` is; `paths_local.R` untracked)
 - `../../../w_LABWORKS/PI/CFDLab_projects/resources/lib_R/` the libraries, outside this repository
 
 ### Data
 
-- Inputs are the model matrices under `analysis/`; there is no raw data and `data/` is empty
+- Inputs are the model matrices under `analysis/configs/rsa_models/`; there is no raw data and `data/` is empty
 - `analysis/derivatives/` is empty: the old folder kept no output, so there is nothing to
-  match (`PLAN_REFACTOR.md`); new runs write there with a `PROVENANCE.md`
+  match (`scratch/PLAN_REFACTOR.md`); new runs write to `analysis/derivatives/sim/<analysis>/`
+  with a `PROVENANCE.md`
 
 ### Environment
 
@@ -80,10 +82,11 @@ foreach, doMC, doParallel, scales, forcats, stringr, psych, lazyeval, caret and 
 
 ### Known constraints
 
-- Every script is run with `analysis/` as the working folder (`Dir_HERE <- getwd()`); a clone
+- Every script is run with `analysis/` as the working folder (`Rscript R/<script>.R`;
+  `Dir_HERE <- getwd()` or `Dir_M <- getwd()`); a clone
   needs `analysis/configs/paths_local.R` pointing at a `CFDLab_projects/resources/lib_R`. No
-  script has yet been run to the end from here (`PLAN_REFACTOR.md`, B2).
-- `analysis/z_old/Conjunction_Simulate.R` and `Conjunction_Simulate_F.R` point at model folders
+  script has yet been run to the end from here (`scratch/PLAN_REFACTOR.md`, B2).
+- `analysis/R/z_old/Conjunction_Simulate.R` and `Conjunction_Simulate_F.R` point at model folders
   (`CONJ_v2`, `CONJ_v1`) that are not in the project (`info/CONFIG_proj_rsa_sim.md`); they are
   kept as the earlier versions, not run.
 - `Conj_Sim_Envs.R` and the lab's `lib_R/conj_simulation_lib.R` are near-copies with one
@@ -96,7 +99,7 @@ foreach, doMC, doParallel, scales, forcats, stringr, psych, lazyeval, caret and 
 Read every README before making any change:
 
 - [README.md](README.md)
-- [PLAN_REFACTOR.md](PLAN_REFACTOR.md), while the migration lasts
+- [scratch/PLAN_REFACTOR.md](scratch/PLAN_REFACTOR.md), while the migration lasts
 - `CFDLab_projects/resources/lib_R/README_lib_R.md`, outside this repository
 
 There is no `PROVENANCE.md` under `analysis/derivatives/` yet.

@@ -5,7 +5,8 @@ uses; the ones that apply say what the analysis assumes about the machine.
 
 - **Display**: none (no task).
 - **Path**: every script starts with `Dir_HERE <- getwd()` (or `Dir_M`), so it is run with
-  `analysis/` as the working folder, and finds its model set beside itself; where it needs a
+  `analysis/` as the working folder (`Rscript R/<script>.R`), and finds its model set in
+  `configs/rsa_models/`; where it needs a
   library it sources `configs/paths.R`, which sets `Dir_R` from `configs/paths_local.R`
   (untracked; this machine's is written) or, failing that, `../../lib_R`. R with the packages
   listed in the README; RStudio is no longer needed.
@@ -15,14 +16,14 @@ uses; the ones that apply say what the analysis assumes about the machine.
 - **Other devices**: none.
 - **Response device**: none.
 - **Images**: none.
-- **Data**: the model matrices under `analysis/`; see `protocol/PROTOCOL_proj_rsa_sim.md`.
+- **Data**: the model matrices under `analysis/configs/rsa_models/`; see `protocol/PROTOCOL_proj_rsa_sim.md`.
 - **Randomisation**: no seed is set in the scripts read so far (noise is drawn fresh each run).
 
 ## Adaptations
 
 The light tidy-up of 2026-10-06 (PI's word) changed names only: `Conjunction_Simulate.R` and
 `Conjunction_Simulate_F.R` (their model folders `CONJ_v2`, `CONJ_v1` do not exist) went to
-`analysis/z_old/`; `Conjunction_Simulate_F_Expand(3rules).R` and `(4rules)` became
+`analysis/z_old/` (now `analysis/R/z_old/`); `Conjunction_Simulate_F_Expand(3rules).R` and `(4rules)` became
 `_Expand_3rules.R` and `_Expand_4rules.R`; four `.Rhistory` files were deleted. No file's
 content was changed.
 

@@ -10,17 +10,25 @@ data/*
 protocol/RUNSHEET_*.md
 info/SYNC_*.md
 
-# Intermediate data the code can rebuild, and trial and error; each folder's PROVENANCE.md
-# (what was run and what it was checked against) is tracked
+# What the code computes and can compute again; each folder's PROVENANCE.md (what was run
+# and what it was checked against) is tracked
 analysis/derivatives/**
 !analysis/derivatives/**/
 !analysis/derivatives/.gitkeep
 !analysis/derivatives/**/PROVENANCE.md
-analysis/scratch/*
-!analysis/scratch/.gitkeep
 
-# This machine's paths
+# Trial and error; the plan and the results are tracked
+scratch/*
+!scratch/.gitkeep
+!scratch/PLAN.md
+!scratch/RESULTS.md
+!scratch/PLAN_REFACTOR.md
+
+# This machine's paths, and how a cluster starts R and MATLAB; the examples are tracked
 analysis/configs/paths_local.*
+!analysis/configs/paths_local.example.*
+analysis/configs/cluster_local.*
+!analysis/configs/cluster_local.example.*
 
 # OS, editors, interpreters
 .DS_Store
@@ -31,3 +39,4 @@ __pycache__/
 .venv/
 .Rhistory
 .RData
+.ipynb_checkpoints/

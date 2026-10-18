@@ -27,7 +27,7 @@ w_SCRIPTS/P.MethodTest/SingleTrial_DecodeEncode_RSA_Simulate を、このproject
 - 主な解析言語: R
 - GitHub の AKikumoto/SingleTrialRSA_Simulate(private、2023〜2025の16コミット)をこのフォルダのリポジトリにする。履歴は残し、新しい配置と2025年版のscriptをその上にコミットする(PI、2026-10-06)
 - 課題は無い。rigにもBoxにも置かない
-- model set のフォルダは script の隣(analysis/)に、名前そのままで置く(scriptが file.path(Dir_HERE, "<MODEL>") で探すため)
+- model set のフォルダは script の隣(analysis/)に、名前そのままで置く(scriptが file.path(Dir_HERE, "<MODEL>") で探すため)。2026-10-18、labの共通配置で analysis/configs/rsa_models/<MODEL>/ へ(名前そのまま)、script は analysis/R/ へ
 - ラボの参照用コピーは CFDLab_projects/resources/Simulation/SingleTrialRSA/(analysis/ と同じ内容)
 - 最初のコミットはPIの指示で行う
 
@@ -47,7 +47,7 @@ CONJ_E、PTSRCONJ_E、TDSCONJ は、どの script も指していない。
 ## Where files went
 
 README.md の表「Where the w_SCRIPTS files went」に同じ。55ファイル、checksumで確認済み。
-同日に軽い整理(PIの指示): .Rhistory 4個を削除、行き先の無い2本を analysis/z_old/ へ、Expand の2本の名前から括弧を外した。
+同日に軽い整理(PIの指示): .Rhistory 4個を削除、行き先の無い2本を analysis/z_old/ (今は analysis/R/z_old/) へ、Expand の2本の名前から括弧を外した。
 
 ## Increments
 
