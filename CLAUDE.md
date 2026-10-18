@@ -30,6 +30,15 @@ global `~/.claude/CLAUDE.md`; these are the ones a code project adds.
 - **Working documents carry front matter** with `status:` (draft, verified, ready) and
   `verified: <date>, against <what>`, so the next reader can tell how old the claim is.
 
+## Layout
+
+Every lab project has the same folders under the same names, by
+[AItools/CLAUDE_SetupNewProject.md, Inside the folders](https://github.com/AKikumoto/CFDLab_projects/blob/main/AItools/CLAUDE_SetupNewProject.md#inside-the-folders)
+in CFDLab_projects (PI, 2026-10-18): only `CLAUDE.md` and `README.md` at the top, and anything
+else in `scratch/`; raw data in `data/`, never written; code by language in `analysis/`, and the
+figures and tables made in `analysis/plot/`; every script is run from `analysis/` and takes its
+places from `configs/paths.R` or `configs/paths.m`. Here only what is this project's: no modality folder yet; the first one takes its name from the rule's list.
+
 ## Figures
 
 The lab's rules for every figure, panel and plot are
