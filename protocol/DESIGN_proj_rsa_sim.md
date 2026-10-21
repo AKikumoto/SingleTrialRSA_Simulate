@@ -27,7 +27,11 @@ lower-order representations (stimulus, response, rule) coexist. The remedy teste
 expanded task space: a factor of no interest (odd versus even trials) is added, the
 classification becomes 18-way instead of 9-way, and the conjunction model is no longer the
 identity matrix, so it stops being equivalent to the target label. (From the README of the
-project's GitHub repository, 2024 to 2025.)
+project's GitHub repository, 2024 to 2025.) The logit transform is a second source of false
+positives: log probabilities, not logits, are distances in the decoder's space, so that
+single-trial RSA on log probabilities is single-trial crossnobis
+(`manuscripts/singletrial_RSA_crossnobis.md`); with log probabilities the 2020 results are the
+same (PI, 2026-10-21).
 
 ## Task design
 

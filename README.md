@@ -1,3 +1,11 @@
+<!--
+The project's README, which GitHub shows on the repository's front page (PI, 2026-10-06).
+The table right below the Overview holds what only the lab needs and is trimmed when the
+repository is made public; the rest is written for a reader outside the lab.
+A section with nothing to say yet says "Not written yet." and stays. This comment does not
+show on GitHub.
+-->
+
 # Single-trial RSA simulation
 
 How reliably the lab's single-trial decode-then-RSA procedure recovers feature and
@@ -32,10 +40,30 @@ identity matrix, so it is no longer equivalent to the target label. `_Expand_3ru
 this to Experiment 1 of the 2020 paper, `_Expand_4rules` to Experiment 2 (where several
 conjunctions can be tested). The second regression step can also use Mahalanobis distance
 instead of logit-transformed probabilities (with LDA in the first step, log probabilities are
-closely related to it). A comparison with an encoding approach was planned and not written.
+that distance; see below). A comparison with an encoding approach was planned and not written.
 
 The aim is in `protocol/DESIGN_proj_rsa_sim.md`; there is no session to run, and
 `protocol/PROTOCOL_proj_rsa_sim.md` says what the inputs and outputs are.
+
+| | |
+|---|---|
+| Slug | `proj_rsa_sim`: the Notion tag; no Slack channel, no Box folder |
+| Notion | https://app.notion.com/p/3f14e7ead438819fb4adef829d253bc5 |
+| GitHub | https://github.com/AKikumoto/SingleTrialRSA_Simulate (private; `SingleTrial_DecodeEncode_RSA` until 2026-10-06): this folder's repository, with the history of the 2023 to 2025 copy of the scripts that lived there. Its branch `mcf` (Michael Freund, 2024-07, three commits, never merged) holds a function-based rewrite (`utils.R`, `params.R`, `example.R`: simulation of single-trial RSA against an encoding approach); left as it is, not merged (PI, 2026-10-07) |
+| IRB | None: simulation, no participants |
+| Run package | None: this project runs no task. The lab's reference copy is `CFDLab_projects/resources/Simulation/SingleTrialRSA/` |
+| Before | Dropbox `w_SCRIPTS/P.MethodTest/SingleTrial_DecodeEncode_RSA_Simulate/` (moved here whole on 2026-10-06; that folder is frozen, see its `MOVED_TO.md`) |
+
+## What the single-trial RSA measures
+
+With a decoder of the linear discriminant family (LDA, or the penalized discriminant analysis the
+lab uses), the log probability a held-out trial receives for each class is, up to a term shared by
+all classes, minus half its squared Mahalanobis distance to that class's training centroid.
+Single-trial RSA on log probabilities is therefore RSA on single-trial cross-validated Mahalanobis
+(crossnobis) distances. Logit probabilities are not distances, and they produce conjunction weights
+even from a decoder that reads the features independently; the 2020 paper used logit probabilities,
+and with log probabilities its results are the same (PI, 2026-10-21). The derivation, and the
+method's strengths and weaknesses, are in `manuscripts/singletrial_RSA_crossnobis.md`.
 
 ## Experiments
 
@@ -53,90 +81,24 @@ scripts use.
 
 `CONJ_E/`, `PTSRCONJ_E/` and `TDSCONJ/` are model sets no script here points at.
 
-## Repository layout
+## Layout notes
 
-| Folder | Holds |
-|---|---|
-| `protocol/` | `DESIGN_proj_rsa_sim.md` (the question and the manipulations) and `PROTOCOL_proj_rsa_sim.md` (inputs and outputs; no session) |
-| `info/` | `CONFIG_proj_rsa_sim.md` |
-| `task/` | Empty: this project runs no task |
-| `data/` | Empty: everything is simulated |
-| `analysis/` | The analysis code in `R/`: `Conj_Sim_Envs.R` (the local functions: `loadModel_Units`, `genData`, `sort_decode`, `modelRSAFit`, `extendToMatch`), the four simulation scripts whose model set exists, `testing_multiclass.R` (a check of how `caret` returns class probabilities, on `iris`), `z_old/` (the two whose model set is gone); `configs/` (`paths.R`, this machine's `paths_local.R`, untracked, with `paths_local.example.R`; `rsa_models/`, the seven model sets the scripts read: `CONJ/`, `CONJ_E/`, `PTSRCONJ/`, `PTSRCONJ_E/`, `SIMON/`, `TDSCONJ/`, `TSNCONJ/`); `derivatives/` (what the code computes, a simulation's in `sim/<analysis>/`; untracked except each folder's `PROVENANCE.md`; empty, no output was kept) |
-| `manuscripts/` | Empty: `figures_stats/` (the compiled figures as PDF with a PNG preview each and the indexes `README_figures.md` and `README_tables.md`; the panels, the tables and the numbers they drew in `sim/`) and `resources/` |
-| `scratch/` | `PLAN_REFACTOR.md` (the migration plan, tracked while the migration lasts); everything else here is trial and error, untracked |
-
-Nothing that identifies a participant, and no absolute path, goes in this repository.
-
-## Reproducing the analysis
-
-Run every script with `analysis/` as the working folder (`Rscript R/<script>.R` from there, or
-RStudio's Set Working Directory): each starts with `Dir_HERE <- getwd()` (or `Dir_M`), finds its
-model set in `configs/rsa_models/`, and, where it needs a library, reads `configs/paths.R`, which sets `Dir_R` (the
-lab's `lib_R`) from `configs/paths_local.R` if present and otherwise from `../../lib_R`. In a
-clone of this project, copy `configs/paths_local.example.R` to `configs/paths_local.R` and
-write where `CFDLab_projects/resources/lib_R` is; in the lab's reference copy nothing is
-needed. Nothing has been run to the end from this folder yet (stage B2 of `scratch/PLAN_REFACTOR.md`).
-Each script is self-contained:
-
-1. Libraries: `basic_lib.R`, `basic_theme.R` from the lab's `CFDLab_projects/resources/lib_R/`
-   (the PI's working copies are in `w_ONGOINGRFILES/w_OTHERS/`), and `R/Conj_Sim_Envs.R` here.
-   R packages: data.table, tidyverse, broom, foreach, doMC, doParallel, scales, forcats,
-   stringr, psych, lazyeval, caret.
-2. A model set: a folder of `*_M.txt` matrices in `configs/rsa_models/`, read by `loadModel_Units()`.
-3. Settings at the top of the script: `niter` (500), `noise_u` (0.5 to 3 by 0.1), `nobs`
-   (2000; the comment gives the experiments' means, Exp1 2300 and Exp2 2072).
-4. Output: `<sess>_simulatedDimScore.rds` in the working folder (none was kept) and the
-   figures the script draws.
-
-Paths are read from `analysis/configs/`: copy nothing from another machine, and write this
-machine's paths in `analysis/configs/paths_local.*` (untracked). The settings a script needs
-for one use go in `analysis/configs/`, one file per use, in the language that reads it. Make
-one when a second use appears, not before; with a single use the settings stay at the top of
-the script.
+- `task/` and `data/`: empty, this project runs no task and has no raw data
+- `analysis/R/`: `Conj_Sim_Envs.R` (local functions: `loadModel_Units`, `genData`, `sort_decode`, `modelRSAFit`, `extendToMatch`)
+- `analysis/R/testing_multiclass.R`: a check of how `caret` returns class probabilities, on `iris`
+- `analysis/R/z_old/`: the two scripts whose model set is gone
+- `analysis/configs/rsa_models/`: the seven model sets the scripts read
+- `analysis/configs/`: `paths.R`, `paths_local.*`; `DEPENDENCIES.md` lists the software and helpers
+- `analysis/derivatives/`: empty, no output was kept
+- `manuscripts/singletrial_RSA_crossnobis.md`: why single-trial RSA on log probabilities is single-trial crossnobis, and the method's strengths and weaknesses
+- `scratch/`: `PLAN_REFACTOR.md` (the migration plan, tracked while the migration lasts)
 
 ## Data
 
 Simulated. The inputs are the model matrices under `analysis/configs/rsa_models/`, small text files tracked in
 git. No output was kept in the old folder.
 
-## Lab records
-
-| | |
-|---|---|
-| Slug | `proj_rsa_sim`: the Notion tag; no Slack channel, no Box folder |
-| GitHub | https://github.com/AKikumoto/SingleTrialRSA_Simulate (private; `SingleTrial_DecodeEncode_RSA` until 2026-10-06): this folder's repository, with the history of the 2023 to 2025 copy of the scripts that lived there. Its branch `mcf` (Michael Freund, 2024-07, three commits, never merged) holds a function-based rewrite (`utils.R`, `params.R`, `example.R`: simulation of single-trial RSA against an encoding approach); left as it is, not merged (PI, 2026-10-07) |
-| Notion | https://app.notion.com/p/3f14e7ead438819fb4adef829d253bc5 |
-| IRB | None: simulation, no participants |
-| Run package | None: this project runs no task. The lab's reference copy is `CFDLab_projects/resources/Simulation/SingleTrialRSA/` |
-| Before | Dropbox `w_SCRIPTS/P.MethodTest/SingleTrial_DecodeEncode_RSA_Simulate/` (moved here whole on 2026-10-06; that folder is frozen, see its `MOVED_TO.md`) |
-
-This folder is the project: the analysis is run here. Its git repository is the GitHub one
-above: on 2026-10-06 that repository's history was taken over, and the project layout with
-the newer scripts was committed on top of it (PI's decision), so the 2024 versions of the
-scripts and model sets remain in the history. The migration plan is in `scratch/PLAN_REFACTOR.md`.
-
-### Where the w_SCRIPTS files went
-
-Everything under `w_SCRIPTS/P.MethodTest/SingleTrial_DecodeEncode_RSA_Simulate/` came here on
-2026-10-06: 55 files, each checked by checksum. Then, the same day and on the PI's word, a
-light tidy-up: four `.Rhistory` files deleted, the two scripts whose model set no longer
-exists moved to `analysis/z_old/` (now `analysis/R/z_old/`), and `(3rules)`/`(4rules)` in two script names written
-`_3rules`/`_4rules`. No file's content was changed. Later the same day, stage B1: the path
-lines at the top of every script were replaced (see `info/CONFIG_proj_rsa_sim.md`), and
-nothing else. On 2026-10-18 the lab's common layout moved the scripts to `analysis/R/`, the model
-sets to `analysis/configs/rsa_models/` and `PLAN_REFACTOR.md` to `scratch/`; in the scripts only
-the lines naming those folders changed.
-
-| Was | Is now |
-|---|---|
-| `w_Simulation_DecodeRSA/*.R` (seven scripts) | `analysis/R/`; `Conjunction_Simulate.R` and `Conjunction_Simulate_F.R` in `analysis/R/z_old/`; `Conjunction_Simulate_F_Expand(3rules).R` and `(4rules)` are `_Expand_3rules.R`, `_Expand_4rules.R` |
-| `.Rhistory` (four) | Deleted |
-| GitHub `SingleTrialRSA_Simulate` (then `SingleTrial_DecodeEncode_RSA`) (2024 copies of the four `Conjunction_Simulate*.R`, `CONJ/`, `CONJ_E/`, `PTSRCONJ/`, `PTSRCONJ_E/`, `README.md`, `testing_multiclass.R`) | Its history is this repository's; the newer w_SCRIPTS versions replaced the scripts and the two model sets that differed (`CONJ/`, `PTSRCONJ_E/`); `testing_multiclass.R` is in `analysis/R/`; the README's science is in this README and in `protocol/DESIGN_proj_rsa_sim.md` |
-| `w_Simulation_DecodeRSA/<MODEL>/` (seven model-set folders) | `analysis/configs/rsa_models/<MODEL>/`, same names (beside the scripts in `analysis/` until 2026-10-18); the scripts find them with `file.path(Dir_HERE, "configs", "rsa_models", "<MODEL>")` |
-
-`task/` and `data/` are empty: this project runs no task and has no raw data.
-
-### How things move
+## How things move
 
 No task runs from this project, so nothing goes to a rig or to Box. The lab's copy in
 `CFDLab_projects/resources/Simulation/SingleTrialRSA/` is refreshed from `analysis/` by hand.
