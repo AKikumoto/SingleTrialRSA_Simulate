@@ -57,8 +57,9 @@ compiled figures and the indexes in `manuscripts/figures_stats/`, the panels and
 
 ### Purpose
 
-Read [README.md](README.md) first: what the simulation asks, the scripts and their model
-sets, the layout and how they run are there and are not repeated here. This file adds what
+Read [README.md](README.md) first for what the simulation asks, the scripts and their model
+sets and the layout notes, and analysis/configs/DEPENDENCIES.md for the software and the run
+order; neither is repeated here. This file adds what
 an agent needs to work in the folder. The project moved here from `w_SCRIPTS` on 2026-10-06;
 the remaining migration steps (paths into `analysis/configs/`, one run end to end) are in
 `scratch/PLAN_REFACTOR.md`.
