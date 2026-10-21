@@ -88,7 +88,7 @@ scripts use.
 - `analysis/R/testing_multiclass.R`: a check of how `caret` returns class probabilities, on `iris`
 - `analysis/R/z_old/`: the two scripts whose model set is gone
 - `analysis/configs/rsa_models/`: the seven model sets the scripts read
-- `analysis/configs/`: `paths.R`, `paths_local.*`; `DEPENDENCIES.md` lists the software and helpers
+- `analysis/configs/`: `paths.R`, `paths_local.*`; `DEPENDENCIES.md` lists the software, the helpers and the run order
 - `analysis/derivatives/`: empty, no output was kept
 - `manuscripts/singletrial_RSA_crossnobis.md`: why single-trial RSA on log probabilities is single-trial crossnobis, and the method's strengths and weaknesses
 - `scratch/`: `PLAN_REFACTOR.md` (the migration plan, tracked while the migration lasts)
