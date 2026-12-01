@@ -55,7 +55,8 @@ compiled figures and the indexes in `manuscripts/figures_stats/`, the panels and
 
 How a figure looks is set in lib_R, not here (PI, 2026-12-01). `theme_bwL()` carries the style
 sheet's sizes, so `theme.R` sets none on top of it. Colours come from RColorBrewer
-(`brewer.pal(9, "Set1")` and the like) or viridis, defined once in `theme.R`. A faceted panel
+(`brewer.pal(9, "Set1")` and the like) or viridis, defined once in `theme.R`; a continuous value
+or a relation takes a RColorBrewer sequential palette (`"Blues"` and the like). A faceted panel
 keeps its axes with `facet_wrap(axes = "all", axis.labels = "margins")` (or `facet_grid`), not
 lemon. An axis of proportions is labelled with `dropLeadingZero` from basic_lib.R. A PDF is
 written with `cairo_pdf`. A session that makes or changes a figure opens its PDF in Preview
