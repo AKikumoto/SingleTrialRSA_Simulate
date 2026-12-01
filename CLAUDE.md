@@ -61,7 +61,10 @@ keeps its axes with `facet_wrap(axes = "all", axis.labels = "margins")` (or `fac
 lemon. An axis of proportions is labelled with `dropLeadingZero` from basic_lib.R. A PDF is
 written with `cairo_pdf`. A vertical line on a time axis (an event's onset) is solid and
 black; a horizontal reference line (zero, chance) dashed and grey. A session that makes or changes a figure opens its PDF in Preview
-(`open -a Preview <file>.pdf`).
+(`open -a Preview <file>.pdf`) and reports only the checkpoints the figure breaks. Rule, Stimulus,
+Response and the conjunctions keep the lab's fixed colours (style sheet, Rule-action models). A
+project may fine-tune within the rules (an axis free in each facet, for one) when its `theme.R`
+or the panel function says so.
 
 ## Project context
 
