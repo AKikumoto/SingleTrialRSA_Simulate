@@ -42,24 +42,37 @@ places from `configs/paths.R` or `configs/paths.m`. Here only what is this proje
 ## Figures
 
 The lab's rules for every figure, panel and plot are
-[reference/project_start_and_end.md, Figures](https://github.com/AKikumoto/CFDLab_projects/blob/main/reference/project_start_and_end.md#figures)
+[reference/lab_project_start_and_end.md, Figures](https://github.com/AKikumoto/CFDLab_projects/blob/main/reference/lab_project_start_and_end.md#figures)
 in CFDLab_projects: one function per panel, writing the panel and its numbers; composition only
 in `compile_figures.R`; ggplot2 unless a reason is given, and numbers computed in MATLAB or
 Python are drawn in R from their csv, what ggplot2 cannot draw being placed as an image panel;
 no hand-written HTML and no saved notebook outputs; PDF, a 1500 px PNG preview and a Markdown index are what
 a figure travels in, Quarto to PDF for a report (PI, 2026-10-11).
 Here only what is this project's: panel and table functions in `analysis/plot/`, the theme in
-`analysis/plot/theme.R` (`theme_bwL()` from lib_R until the lab's style sheet exists), the
+`analysis/plot/theme.R` (`theme_bwL()` from lib_R), the
 compiled figures and the indexes in `manuscripts/figures_stats/`, the panels and tables in
 `manuscripts/figures_stats/sim/`.
+
+How a figure looks is set in lib_R, not here (PI, 2026-12-01). `theme_bwL()` carries the style
+sheet's sizes, so `theme.R` sets none on top of it. Colours come from RColorBrewer
+(`brewer.pal(9, "Set1")` and the like) or viridis, defined once in `theme.R`. A faceted panel
+keeps its axes with `facet_wrap(axes = "all", axis.labels = "margins")` (or `facet_grid`), not
+lemon. An axis of proportions is labelled with `dropLeadingZero` from basic_lib.R. A PDF is
+written with `cairo_pdf`. A session that makes or changes a figure opens its PDF in Preview
+(`open -a Preview <file>.pdf`).
 
 ## Project context
 
 ### Purpose
 
-Read [README.md](README.md) first for what the simulation asks, the scripts and their model
-sets and the layout notes, and analysis/configs/DEPENDENCIES.md for the software and the run
-order; neither is repeated here. This file adds what
+Read [README.md](README.md) first for what the simulation asks, its structure (the scripts and
+their model sets) and where the inputs are, and analysis/configs/DEPENDENCIES.md for the
+software and the run order; neither is repeated here. The README keeps the sections and the
+outline of the lab's template (AItools/templates/TEMPLATE_PROJECT/README.md; PI, 2026-11-01):
+How It Works opens with the three sentences that open the Notion page's Aim, close to its
+words, and changes when they do; a part the page does not have is taken from DESIGN's Aim, and a part neither has is said to
+be not written yet, never made up (PI, 2026-11-02); no other heading is added, and the format changes in the template, not in
+one project. This file adds what
 an agent needs to work in the folder. The project moved here from `w_SCRIPTS` on 2026-10-06;
 the remaining migration steps (paths into `analysis/configs/`, one run end to end) are in
 `scratch/PLAN_REFACTOR.md`.
@@ -89,6 +102,19 @@ the top. `SimonTask_Simulate.R` is the most recent (2025-10).
 R (version not recorded; the scripts ran 2020 to 2025) with data.table, tidyverse, broom,
 foreach, doMC, doParallel, scales, forcats, stringr, psych, lazyeval, caret and rstudioapi.
 `doMC` is macOS/Linux only.
+
+### Simulations for an analysis choice
+
+A simulation run to choose or tune an analysis (a window, a regularisation, a number of folds,
+whether a method recovers the effect at this project's size) is built from the lab's libraries
+and the PI's method simulations in CFDLab_projects `resources/Simulation/`, calling the
+functions the real analysis calls; no simulator is written for the occasion where one exists.
+Its settings follow this project's as closely as possible (trials, conditions, channels,
+sampling rate, preprocessing), taken from `configs/` and the main scripts, and any that differ
+are named with the reason. It is never run on a session's own in `scratch/`: the session
+proposes the question, the functions and the settings first, runs it as a main script with its
+output in `analysis/derivatives/sim/<analysis>/`, and reports the result as a candidate with
+its settings. The analysis changes only with the PI's OK (PI, 2026-11-29).
 
 ### Known constraints
 
