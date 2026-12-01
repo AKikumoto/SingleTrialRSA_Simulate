@@ -59,7 +59,8 @@ sheet's sizes, so `theme.R` sets none on top of it. Colours come from RColorBrew
 or a relation takes a RColorBrewer sequential palette (`"Blues"` and the like). A faceted panel
 keeps its axes with `facet_wrap(axes = "all", axis.labels = "margins")` (or `facet_grid`), not
 lemon. An axis of proportions is labelled with `dropLeadingZero` from basic_lib.R. A PDF is
-written with `cairo_pdf`. A session that makes or changes a figure opens its PDF in Preview
+written with `cairo_pdf`. A vertical line on a time axis (an event's onset) is solid and
+black; a horizontal reference line (zero, chance) dashed and grey. A session that makes or changes a figure opens its PDF in Preview
 (`open -a Preview <file>.pdf`).
 
 ## Project context
