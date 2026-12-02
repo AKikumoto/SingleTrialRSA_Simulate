@@ -20,8 +20,8 @@ if (!file.exists(file.path(Dir_R, "basic_lib.R"))) {
 # The standard places, the same in every project
 DIR_PROJECT <- normalizePath(file.path(Dir_M, ".."), mustWork = TRUE)
 DIR_DATA <- file.path(DIR_PROJECT, "data")                            # raw, never written
-DIR_DERIV <- file.path(DIR_PROJECT, "analysis", "derivatives")        # rebuilt by the code
+DIR_DERIV <- file.path(Dir_M, "derivatives")                           # rebuilt by the code; from Dir_M, so the lab's copy in CFDLab_projects finds it too
 DIR_FIGSTATS <- file.path(DIR_PROJECT, "manuscripts", "figures_stats")  # panels and tables in <modality>/
 
 # This project's places, built from the standard ones, under the names its scripts use
-DIR_RSAMODELS <- file.path(DIR_PROJECT, "analysis", "configs", "rsa_models")  # one folder per model set (*_M.txt); the scripts still build it from getwd()
+DIR_RSAMODELS <- file.path(Dir_M, "configs", "rsa_models")             # one folder per model set (*_M.txt); the older scripts still build it from getwd()
