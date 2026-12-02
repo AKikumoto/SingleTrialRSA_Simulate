@@ -90,7 +90,14 @@ the top. `SimonTask_Simulate.R` is the most recent (2025-10).
 ### Package structure
 
 - `analysis/R/Conj_Sim_Envs.R` the local functions: model loading, data generation, decoding, RSA fit
-- `analysis/R/*_Simulate*.R` the simulations, one per model set; `analysis/R/z_old/` the two earlier versions
+- `analysis/R/*_Simulate*.R` the simulations, one per model set; `analysis/R/z_legacy/` the two earlier versions (`z_old/` until 2026-12-01)
+- `analysis/R/FoldRSA_`, `Alignment_`, `Alignment12_`, `SingleTrialRSA_RuleFamily_Simulate.R` copied from proj_rule_seq and
+  proj_conj_eegmri on 2026-12-01, only their paths changed; their local functions (`is.nanM`, `simulate`,
+  `fit`) came with them. `analysis/R/SingleTrialRSA_ClassSize_Simulate.R` is a generic form of proj_rule_seq's ClassSize
+  simulation, written 2026-12-01 (PI), its trials made rather than read from AR
+- Lab library functions this project added (2026-12-01, PI's OK, from proj_dist_hold's `alignment_sim_lib.R`):
+  `factorial_contrasts()` and `gram_cosine()` in `basic_lib.R`, beside `gram_logprob()`; `sim_axes_by_cosine()`
+  and `sim_trials_on_axes()` in `conj_simulation_lib.R`
 - `analysis/configs/rsa_models/<MODEL>/` the RSA model matrices (inputs, tracked)
 - `analysis/configs/` shared infrastructure: `paths.R` (where `lib_R` is; `paths_local.R` untracked)
 - `../../../w_LABWORKS/PI/CFDLab_projects/resources/lib_R/` the libraries, outside this repository
@@ -127,7 +134,7 @@ its settings. The analysis changes only with the PI's OK (PI, 2026-11-29).
   `Dir_HERE <- getwd()` or `Dir_M <- getwd()`); a clone
   needs `analysis/configs/paths_local.R` pointing at a `CFDLab_projects/resources/lib_R`. No
   script has yet been run to the end from here (`scratch/PLAN_REFACTOR.md`, B2).
-- `analysis/R/z_old/Conjunction_Simulate.R` and `Conjunction_Simulate_F.R` point at model folders
+- `analysis/R/z_legacy/Conjunction_Simulate.R` and `Conjunction_Simulate_F.R` point at model folders
   (`CONJ_v2`, `CONJ_v1`) that are not in the project (`info/CONFIG_proj_rsa_sim.md`); they are
   kept as the earlier versions, not run.
 - `Conj_Sim_Envs.R` and the lab's `lib_R/conj_simulation_lib.R` are near-copies with one

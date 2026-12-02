@@ -23,7 +23,7 @@ uses; the ones that apply say what the analysis assumes about the machine.
 
 The light tidy-up of 2026-10-06 (PI's word) changed names only: `Conjunction_Simulate.R` and
 `Conjunction_Simulate_F.R` (their model folders `CONJ_v2`, `CONJ_v1` do not exist) went to
-`analysis/z_old/` (now `analysis/R/z_old/`); `Conjunction_Simulate_F_Expand(3rules).R` and `(4rules)` became
+`analysis/z_old/` (now `analysis/R/z_legacy/`, the lab's name for kept code, since 2026-12-01); `Conjunction_Simulate_F_Expand(3rules).R` and `(4rules)` became
 `_Expand_3rules.R` and `_Expand_4rules.R`; four `.Rhistory` files were deleted. No file's
 content was changed.
 

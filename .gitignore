@@ -30,6 +30,11 @@ analysis/configs/paths_local.*
 analysis/configs/cluster_local.*
 !analysis/configs/cluster_local.example.*
 
+# What the project was built from (z_src/) and the papers it reads (z_papers/): kept on
+# Dropbox, never in git (PI, 2026-10-29)
+manuscripts/resources/z_src/
+manuscripts/resources/z_papers/
+
 # OS, editors, interpreters
 .DS_Store
 Thumbs.db

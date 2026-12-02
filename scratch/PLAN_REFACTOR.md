@@ -35,8 +35,8 @@ w_SCRIPTS/P.MethodTest/SingleTrial_DecodeEncode_RSA_Simulate を、このproject
 
 | script | model set | 最終更新 |
 |---|---|---|
-| z_old/Conjunction_Simulate.R | CONJ_v2(無い) | 2020-10 |
-| z_old/Conjunction_Simulate_F.R | CONJ_v1(無い) | 2024-07 |
+| z_legacy/Conjunction_Simulate.R | CONJ_v2(無い) | 2020-10 |
+| z_legacy/Conjunction_Simulate_F.R | CONJ_v1(無い) | 2024-07 |
 | Conjunction_Simulate_F_Congruency.R | TSNCONJ | 2024-07 |
 | Conjunction_Simulate_F_Expand_3rules.R | CONJ | 2025-09 |
 | Conjunction_Simulate_F_Expand_4rules.R | PTSRCONJ | 2025-03 |
@@ -47,7 +47,7 @@ CONJ_E、PTSRCONJ_E、TDSCONJ は、どの script も指していない。
 ## Where files went
 
 README.md の表「Where the w_SCRIPTS files went」に同じ。55ファイル、checksumで確認済み。
-同日に軽い整理(PIの指示): .Rhistory 4個を削除、行き先の無い2本を analysis/z_old/ (今は analysis/R/z_old/) へ、Expand の2本の名前から括弧を外した。
+同日に軽い整理(PIの指示): .Rhistory 4個を削除、行き先の無い2本を analysis/z_old/ (今は analysis/R/z_legacy/、2026-12-01 に z_old/ から改名) へ、Expand の2本の名前から括弧を外した。
 
 ## Increments
 
