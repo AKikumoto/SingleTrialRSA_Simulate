@@ -91,7 +91,7 @@ proj_rsa_sim/
 │   ├── R/
 │   │   ├── Conj_Sim_Envs.R                          functions the simulations share
 │   │   ├── SingleTrialRSA_TSNCONJ_Simulate.R        model set TSNCONJ, congruency; Conjunction_Simulate_F_Congruency.R until 2026-12-03; last edited 2024-07
-│   │   ├── SingleTrialRSA_CONJ_E_Simulate.R         model set CONJ_E (it still reads CONJ/), the 2020 paper's Experiment 1 expanded; Conjunction_Simulate_F_Expand_3rules.R until 2026-12-03; 2025-09
+│   │   ├── SingleTrialRSA_CONJ_E_Simulate.R         model set CONJ_E, the 2020 paper's Experiment 1 expanded; Conjunction_Simulate_F_Expand_3rules.R until 2026-12-03; 2025-09
 │   │   ├── SingleTrialRSA_PTSRCONJ_Simulate.R       model set PTSRCONJ, Experiment 2, several conjunctions testable; Conjunction_Simulate_F_Expand_4rules.R until 2026-12-03; 2025-03
 │   │   ├── SingleTrialRSA_SIMON_Simulate.R          model set SIMON; SimonTask_Simulate.R until 2026-12-03; last edited 2025-10
 │   │   ├── SingleTrialRSA_FoldRSA_Simulate.R        log of the mean probability under block folds; from proj_rule_seq, 2026-11
@@ -103,8 +103,8 @@ proj_rsa_sim/
 │   │   └── z_legacy/                                the two earlier versions, kept and not run: their model sets are gone
 │   │       ├── Conjunction_Simulate.R               CONJ_v2, in the old HAL2017_BI folder; 2020-10
 │   │       └── Conjunction_Simulate_F.R             CONJ_v1, not here, CONJ/ the nearest; 2024-07
-│   └── configs/rsa_models/                          the seven model sets the scripts read
-│       └── CONJ_E/, PTSRCONJ_E/, TDSCONJ/           model sets no script here points at
+│   └── configs/rsa_models/                          the seven model sets
+│       └── CONJ/, PTSRCONJ_E/, TDSCONJ/             model sets no script here reads (CONJ/CONJ_M.txt is not the 2024 matrix)
 ├── manuscripts/singletrial_RSA_crossnobis.md        log-probability RSA as crossnobis; strengths, weaknesses, findings from other projects
 └── scratch/PLAN_REFACTOR.md                         the migration plan, tracked while the migration lasts
 ```

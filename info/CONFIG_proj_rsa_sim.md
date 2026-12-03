@@ -38,10 +38,12 @@ added. Nothing else in any script was changed; none has been run to the end.
 
 On 2026-12-03 the four current scripts took the name of the model set they use (PI):
 `Conjunction_Simulate_F_Congruency.R` became `SingleTrialRSA_TSNCONJ_Simulate.R`,
-`_Expand_3rules.R` `SingleTrialRSA_CONJ_E_Simulate.R` (its matrices are CONJ_E's, though it still
-points at `CONJ/`), `_Expand_4rules.R` `SingleTrialRSA_PTSRCONJ_Simulate.R`, and
+`_Expand_3rules.R` `SingleTrialRSA_CONJ_E_Simulate.R` (its matrices are CONJ_E's, though it
+pointed at `CONJ/`), `_Expand_4rules.R` `SingleTrialRSA_PTSRCONJ_Simulate.R`, and
 `SimonTask_Simulate.R` `SingleTrialRSA_SIMON_Simulate.R`. Only a first line naming the former
-name was added.
+name was added. The same day two were fixed (PI): `SingleTrialRSA_CONJ_E_Simulate.R` now reads
+`CONJ_E/` and names its models from the file names, and `SingleTrialRSA_SIMON_Simulate.R` reads
+its model files from `Dir_RSAMODEL` rather than from the working folder.
 
 ## Open points
 

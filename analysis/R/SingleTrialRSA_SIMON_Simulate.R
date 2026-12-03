@@ -45,7 +45,7 @@ is.nanM <- function(x)do.call(cbind, lapply(x, is.nan))
 #======================================================================================================
 # Models 
 mlist <- list.files(path=Dir_RSAMODEL,pattern = ".txt")
-mL<-lapply(as.list(mlist),function(f){read.table(f,header = F)})
+mL<-lapply(as.list(mlist),function(f){read.table(file.path(Dir_RSAMODEL,f),header = F)})
 for (m in 1:length(mlist)){assign(gsub(".txt","",mlist)[m],mL[[m]])}
 
 # Hypothetical units

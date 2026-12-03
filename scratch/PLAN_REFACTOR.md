@@ -38,11 +38,13 @@ w_SCRIPTS/P.MethodTest/SingleTrial_DecodeEncode_RSA_Simulate を、このproject
 | z_legacy/Conjunction_Simulate.R | CONJ_v2(無い) | 2020-10 |
 | z_legacy/Conjunction_Simulate_F.R | CONJ_v1(無い) | 2024-07 |
 | SingleTrialRSA_TSNCONJ_Simulate.R | TSNCONJ | 2024-07 |
-| SingleTrialRSA_CONJ_E_Simulate.R | CONJ(使うのは CONJ_E の行列) | 2025-09 |
+| SingleTrialRSA_CONJ_E_Simulate.R | CONJ_E | 2025-09 |
 | SingleTrialRSA_PTSRCONJ_Simulate.R | PTSRCONJ | 2025-03 |
 | SingleTrialRSA_SIMON_Simulate.R | SIMON | 2025-10 |
 
-PTSRCONJ_E、TDSCONJ は、どの script も指していない。CONJ_E の script は CONJ/ を指しているが、使う行列(ODDEVEN、CONJ_H)は CONJ_E/ にしか無い。
+CONJ、PTSRCONJ_E、TDSCONJ は、どの script も読まない。
+
+2026-12-03 に2本を直した(PI): CONJ_E の script は CONJ/ を指し、model に4つしか名前を付けていなかった(使う行列 ODDEVEN、CONJ_H は CONJ_E/ にしか無い)。読み先を CONJ_E/ にし、名前をファイル名から付けた。SIMON の script は model のファイルを analysis/ で探していた。Dir_RSAMODEL から読むようにした。どちらも parse だけ確かめた。走らせるのは B2。
 
 2026-12-03、4本を使う model set の名で改名した(PI): Conjunction_Simulate_F_Congruency.R → SingleTrialRSA_TSNCONJ_Simulate.R、_Expand_3rules.R → SingleTrialRSA_CONJ_E_Simulate.R、_Expand_4rules.R → SingleTrialRSA_PTSRCONJ_Simulate.R、SimonTask_Simulate.R → SingleTrialRSA_SIMON_Simulate.R。中身は1行目の注記だけ変えた。
 
@@ -66,6 +68,7 @@ README.md の表「Where the w_SCRIPTS files went」に同じ。55ファイル�
 ## Known issues (記録のみ、直さない)
 
 - CONJ_v1、CONJ_v2 が無い。CONJ/ が同じものかは未確認
+- CONJ/CONJ_M.txt は 2025 年版で Simon 型の 8x8(見出し付き、CRLF)に置き換わっている。2024 年版(53f856b)は 12x12 の単位行列。今は どの script も CONJ/ を読まない
 - Conj_Sim_Envs.R と lib_R/conj_simulation_lib.R は180行ずつの近いコピーで、sort_decode の引数が違う
 - seed を set している script が見当たらない(読んだ範囲で)
 - GitHub 版(2024-09)と w_SCRIPTS 版(2025)で、Expand の2本と CONJ/、PTSRCONJ_E/ が違う。新しい方を採った。古い方は履歴にある

@@ -1,4 +1,4 @@
-# SingleTrialRSA_CONJ_E_Simulate.R: model set CONJ_E, whose matrices (ODDEVEN, CONJ_H) it uses, though Dir_RSAMODEL still points at CONJ; Conjunction_Simulate_F_Expand_3rules.R until 2026-12-03 (PI)
+# SingleTrialRSA_CONJ_E_Simulate.R: model set CONJ_E (pointed at CONJ/ until 2026-12-03); Conjunction_Simulate_F_Expand_3rules.R until 2026-12-03 (PI)
 # Conjunction_Simulate expanded space
 # simulating regression parts (data generated from RSA models)
 # =============================================================
@@ -9,7 +9,7 @@ rm(list = ls(all = TRUE))
 #Setting up directory
 # Dir_RSAMODEL<-dirname(file.choose())# pick whichever file of RSA.txt model
 Dir_HERE <- getwd()  # run with analysis/ as the working folder
-Dir_RSAMODEL<-file.path(Dir_HERE,"configs","rsa_models","CONJ")
+Dir_RSAMODEL<-file.path(Dir_HERE,"configs","rsa_models","CONJ_E")
 
 # Load libraries
 library(data.table)
@@ -52,7 +52,7 @@ for (m in 1:length(mlist)){assign(gsub(".txt","",mlist)[m],mL[[m]])}
 
 # Hypothetical units
 mL_S<-lapply(mL,function(x){x<-x/x;x[is.nanM(x)]<-0;x});# put all units in a same range of activation
-names(mL_S)<-c("CONJ","STIM","RULE","RESP")
+names(mL_S)<-gsub("_M.txt","",mlist) # CONJ_H, CONJ, ODDEVEN, RESP, RULE, STIM
 for (v in names(mL_S)){names(mL_S[[v]])<-print(paste0(v,"_",names(mL_S[[v]])))}
 
 #======================================================================================================
@@ -70,8 +70,8 @@ r<-foreach(i=1:ntrial) %dopar%{
   stim_s <- mL_S[["STIM"]][cl,] + rnorm(ncontext,0,0.5);
   resp_s <- mL_S[["RESP"]][cl,] + rnorm(ncontext,0,0.5);
   oddeven_s <- mL_S[["ODDEVEN"]][cl,] + rnorm(ncontext,0,0.5);
-  conj_low_s <- mL_S[["CONJ_M"]][cl,] + rnorm(ncontext,0,0.5);
-  conj_high_s <- mL_S[["CONJ_H_M"]][cl,] + rnorm(ncontext,0,0.5);
+  conj_low_s <- mL_S[["CONJ"]][cl,] + rnorm(ncontext,0,0.5);
+  conj_high_s <- mL_S[["CONJ_H"]][cl,] + rnorm(ncontext,0,0.5);
   noise <- data.table(t(rnorm(ncontext,0,1.5)));
   #noise <- data.table(t(runif(ncontext,min=0,max=1)));
   names(noise) <- paste0("NOISE_",names(noise)) 
