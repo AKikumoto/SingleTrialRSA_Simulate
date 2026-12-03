@@ -85,7 +85,9 @@ the remaining migration steps (paths into `analysis/configs/`, one run end to en
 ### Entry point
 
 None single: each `analysis/R/*_Simulate*.R` is one run of one model set, with its settings at
-the top. `SimonTask_Simulate.R` is the most recent (2025-10).
+the top. `SingleTrialRSA_SIMON_Simulate.R` is the most recent of the older four (2025-10). The older
+four are named after the model set they use (`SingleTrialRSA_<SET>_Simulate.R`, PI, 2026-12-03); the
+scripts of 2026-12-01 after their question.
 
 ### Package structure
 

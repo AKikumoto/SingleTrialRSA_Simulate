@@ -37,12 +37,14 @@ w_SCRIPTS/P.MethodTest/SingleTrial_DecodeEncode_RSA_Simulate を、このproject
 |---|---|---|
 | z_legacy/Conjunction_Simulate.R | CONJ_v2(無い) | 2020-10 |
 | z_legacy/Conjunction_Simulate_F.R | CONJ_v1(無い) | 2024-07 |
-| Conjunction_Simulate_F_Congruency.R | TSNCONJ | 2024-07 |
-| Conjunction_Simulate_F_Expand_3rules.R | CONJ | 2025-09 |
-| Conjunction_Simulate_F_Expand_4rules.R | PTSRCONJ | 2025-03 |
-| SimonTask_Simulate.R | SIMON | 2025-10 |
+| SingleTrialRSA_TSNCONJ_Simulate.R | TSNCONJ | 2024-07 |
+| SingleTrialRSA_CONJ_E_Simulate.R | CONJ(使うのは CONJ_E の行列) | 2025-09 |
+| SingleTrialRSA_PTSRCONJ_Simulate.R | PTSRCONJ | 2025-03 |
+| SingleTrialRSA_SIMON_Simulate.R | SIMON | 2025-10 |
 
-CONJ_E、PTSRCONJ_E、TDSCONJ は、どの script も指していない。
+PTSRCONJ_E、TDSCONJ は、どの script も指していない。CONJ_E の script は CONJ/ を指しているが、使う行列(ODDEVEN、CONJ_H)は CONJ_E/ にしか無い。
+
+2026-12-03、4本を使う model set の名で改名した(PI): Conjunction_Simulate_F_Congruency.R → SingleTrialRSA_TSNCONJ_Simulate.R、_Expand_3rules.R → SingleTrialRSA_CONJ_E_Simulate.R、_Expand_4rules.R → SingleTrialRSA_PTSRCONJ_Simulate.R、SimonTask_Simulate.R → SingleTrialRSA_SIMON_Simulate.R。中身は1行目の注記だけ変えた。
 
 ## Where files went
 
@@ -54,7 +56,7 @@ README.md の表「Where the w_SCRIPTS files went」に同じ。55ファイル�
 - [x] A: 移す(2026-10-06)。コピー、checksum、MOVED_TO.md、README、DESIGN、PROTOCOL、CONFIG、CLAUDE.md、.gitignore、git init、Notionページ、ラボの参照用コピー
 - [x] A-commit: GitHub の履歴の上に最初のコミット(2026-10-06)
 - [x] B1: パスを analysis/configs/ にまとめた(2026-10-06)。Dir_HERE <- getwd()、configs/paths.R が Dir_R を決める。rstudioapi は外した。parse は全本通る。動かすのは B2
-- [ ] B2: SimonTask_Simulate.R を最後まで走らせる(古い出力は無いので、動くことだけ確かめる)
+- [ ] B2: SingleTrialRSA_SIMON_Simulate.R を最後まで走らせる(古い出力は無いので、動くことだけ確かめる)
 - [ ] B3: 残りは、使う予定が出たときに1本ずつ
 
 ## Delete

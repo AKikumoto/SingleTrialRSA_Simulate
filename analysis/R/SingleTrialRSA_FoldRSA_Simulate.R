@@ -4,7 +4,7 @@
 # repeats, as summary_decode saves it and L1Model_RSA.R logs it), which folds remove the bias that
 # AR's folds of whole blocks give the block-tied model, and keep its power? Folds of one block per
 # rule (run 1, 2026-11-29), and folds of block sets, each set the j-th block of every rule (run 2).
-# Model: proj_rsa_sim analysis/R/Conjunction_Simulate_F_Expand_4rules.R (commit 046b592, md5 c4bf1fa7),
+# Model: proj_rsa_sim analysis/R/Conjunction_Simulate_F_Expand_4rules.R (SingleTrialRSA_PTSRCONJ_Simulate.R since 2026-12-03; commit 046b592, md5 c4bf1fa7),
 # the lab's single-trial RSA simulation of 8 classes (4 rules x 2 stimuli, PTSRCONJ). Changed: the
 # settings below; each block holds one rule's two classes; folds of whole blocks from preprop_decode,
 # each fold taking the blocks of each rule evenly (Decode.R's groupV and strataV); the chosen lambda

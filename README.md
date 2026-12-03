@@ -90,10 +90,10 @@ proj_rsa_sim/
 ├── analysis/
 │   ├── R/
 │   │   ├── Conj_Sim_Envs.R                          functions the simulations share
-│   │   ├── Conjunction_Simulate_F_Congruency.R      model set TSNCONJ; last edited 2024-07
-│   │   ├── Conjunction_Simulate_F_Expand_3rules.R   CONJ expanded, the 2020 paper's Experiment 1; 2025-09
-│   │   ├── Conjunction_Simulate_F_Expand_4rules.R   PTSRCONJ expanded, Experiment 2, several conjunctions testable; 2025-03
-│   │   ├── SimonTask_Simulate.R                     model set SIMON; last edited 2025-10
+│   │   ├── SingleTrialRSA_TSNCONJ_Simulate.R        model set TSNCONJ, congruency; Conjunction_Simulate_F_Congruency.R until 2026-12-03; last edited 2024-07
+│   │   ├── SingleTrialRSA_CONJ_E_Simulate.R         model set CONJ_E (it still reads CONJ/), the 2020 paper's Experiment 1 expanded; Conjunction_Simulate_F_Expand_3rules.R until 2026-12-03; 2025-09
+│   │   ├── SingleTrialRSA_PTSRCONJ_Simulate.R       model set PTSRCONJ, Experiment 2, several conjunctions testable; Conjunction_Simulate_F_Expand_4rules.R until 2026-12-03; 2025-03
+│   │   ├── SingleTrialRSA_SIMON_Simulate.R          model set SIMON; SimonTask_Simulate.R until 2026-12-03; last edited 2025-10
 │   │   ├── SingleTrialRSA_FoldRSA_Simulate.R        log of the mean probability under block folds; from proj_rule_seq, 2026-11
 │   │   ├── SingleTrialRSA_Alignment_Simulate.R      the Gram estimator on two rule roles; from proj_rule_seq, 2026-11
 │   │   ├── SingleTrialRSA_Alignment12_Simulate.R    three rule roles on AR's trials, block folds; from proj_rule_seq, 2026-11
@@ -122,8 +122,8 @@ structure of the AR experiment's participants from proj_rule_seq, without writin
 Each simulation runs on its own from `analysis/`, with its settings at the top of its script.
 
 ```bash
-Rscript R/SimonTask_Simulate.R
-Rscript R/Conjunction_Simulate_F_Expand_4rules.R
+Rscript R/SingleTrialRSA_SIMON_Simulate.R
+Rscript R/SingleTrialRSA_PTSRCONJ_Simulate.R
 ```
 
 The software, the setup and the run order are in `analysis/configs/DEPENDENCIES.md`.

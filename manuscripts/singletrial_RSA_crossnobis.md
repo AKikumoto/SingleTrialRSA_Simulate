@@ -324,7 +324,7 @@ The functions are in the lab's `lib_R` since 2026-12-01: `gram_logprob()`, `fact
 proj_conj_eegmri's simulation (`R/SingleTrialRSA_RuleFamily_Simulate.R` here, from its
 `analysis/simulation/EEGMRI_RuleAction_Simulate_RuleFamily.R`, 2026-10-26; outputs in its
 `analysis/derivatives/simulation/sim_rule_family_noise2.5.csv`, read in `scratch/PLAN_MRIDECODE.md`;
-its PROVENANCE says "Verified: not yet") was built from this project's `Conjunction_Simulate_F_Expand_4rules.R`:
+its PROVENANCE says "Verified: not yet") was built from this project's `Conjunction_Simulate_F_Expand_4rules.R` (now `SingleTrialRSA_PTSRCONJ_Simulate.R`):
 8 PTSRCONJ classes, 2000 trials, 5 folds repeated 10 times, A, noise 2.5, 10 replicates per scenario, and
 a rule-family code that pairs the rules two by two (V-H and CW-CCW). Means over replicates, with each
 replicate's t over its 2000 trials:
@@ -400,8 +400,8 @@ conditions of balanced classes it mostly cancels.
 
 ## Coefficient or t
 
-The per-trial summary differs between the scripts. This project's `_Expand_3rules`, `_Expand_4rules`
-and `_Congruency` scripts read each trial's t; `SimonTask_Simulate.R` reads the coefficient, though its
+The per-trial summary differs between the scripts. This project's `_CONJ_E_`, `_PTSRCONJ_`
+and `_TSNCONJ_` scripts read each trial's t; `SingleTrialRSA_SIMON_Simulate.R` reads the coefficient, though its
 axis says t-values; FoldRSA, RuleFamily and the lab's EEG RSA (`L1Model_RSA.R`, as FoldRSA's header
 says) read the mean of the per-trial coefficients; the alignment measures fit no per-trial regression.
 
