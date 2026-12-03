@@ -43,7 +43,10 @@ pointed at `CONJ/`), `_Expand_4rules.R` `SingleTrialRSA_PTSRCONJ_Simulate.R`, an
 `SimonTask_Simulate.R` `SingleTrialRSA_SIMON_Simulate.R`. Only a first line naming the former
 name was added. The same day two were fixed (PI): `SingleTrialRSA_CONJ_E_Simulate.R` now reads
 `CONJ_E/` and names its models from the file names, and `SingleTrialRSA_SIMON_Simulate.R` reads
-its model files from `Dir_RSAMODEL` rather than from the working folder.
+its model files from `Dir_RSAMODEL` rather than from the working folder. Also that day (PI), the
+four and `SingleTrialRSA_RuleFamily_Simulate.R` keep only the predictions at the chosen lambda
+(`m$bestTune`) before averaging, as `summary_decode()` does; they had averaged over all three
+lambdas of caret's pda grid, which `savePredictions = TRUE` keeps.
 
 ## Open points
 

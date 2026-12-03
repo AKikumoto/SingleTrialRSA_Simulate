@@ -1,5 +1,6 @@
 # SingleTrialRSA_RuleFamily_Simulate.R: copied on 2026-12-01 from proj_conj_eegmri analysis/simulation/EEGMRI_RuleAction_Simulate_RuleFamily.R (PI, 2026-12-01), with only the places it reads
-# and writes changed; its runs and their record (analysis/derivatives/simulation/PROVENANCE.md, scratch/PLAN_MRIDECODE.md) stay in that project. Not run here.
+# and writes changed, and (2026-12-03, PI) its probabilities taken at the chosen lambda only, where the original averages
+# over all three; its runs and their record (analysis/derivatives/simulation/PROVENANCE.md, scratch/PLAN_MRIDECODE.md) stay in that project. Not run here.
 # EEGMRI_RuleAction_Simulate_RuleFamily
 # Does a rule-family code (V-H, CW-CCW) make SRMAP negative in single-trial RSA? (scratch/PLAN_MRIDECODE.md)
 # Data and analysis as proj_rsa_sim/analysis/R/Conjunction_Simulate_F_Expand_4rules.R (now SingleTrialRSA_PTSRCONJ_Simulate.R; 8 PTSRCONJ
@@ -55,7 +56,7 @@ simulate <- function(feats, sds) {
   colnames(X) <- paste0("u", seq_len(ncol(X)))
   d <- data.frame(LABEL = LETTERS[lab], X)
   m <- suppressWarnings(train(LABEL ~ ., data = d, method = "pda", metric = "Accuracy", trControl = control))
-  p <- as.data.table(m$pred)[, c("rowIndex", LETTERS[1:nc]), with = FALSE][, lapply(.SD, mean), by = rowIndex][order(rowIndex)]
+  p <- as.data.table(m$pred)[lambda == m$bestTune$lambda, c("rowIndex", LETTERS[1:nc]), with = FALSE][, lapply(.SD, mean), by = rowIndex][order(rowIndex)]
   P <- as.matrix(p[, LETTERS[1:nc], with = FALSE]); P[P == 0] <- 1e-10; P[P == 1] <- 1 - 1e-10
   list(L = log(P), lab = lab[p$rowIndex], acc = mean(max.col(P) == lab[p$rowIndex]))
 }

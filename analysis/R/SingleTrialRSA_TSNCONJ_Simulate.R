@@ -104,6 +104,7 @@ m <- train(formula, data=ds, method=method, metric=metric, trControl=control);
 # #Summarize results
 # pred <- summary_decode(m,varL,list(PRED=T,CM=F,IMP=F,ROC=F))$r_prob
 pred<-m$pred %>% data.table();
+pred<-pred[lambda==m$bestTune$lambda] # the chosen lambda only, as summary_decode (2026-12-03, PI)
 pred[,acc:=(pred==obs)*1]
 pred[,c("pred","obs","lambda","Resample"):=NULL]
 pred<-pred[,lapply(.SD, mean),by="rowIndex"][order(rowIndex)]

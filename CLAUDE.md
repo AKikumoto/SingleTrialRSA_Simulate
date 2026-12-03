@@ -94,7 +94,8 @@ scripts of 2026-12-01 after their question.
 - `analysis/R/Conj_Sim_Envs.R` the local functions: model loading, data generation, decoding, RSA fit
 - `analysis/R/*_Simulate*.R` the simulations, one per model set; `analysis/R/z_legacy/` the two earlier versions (`z_old/` until 2026-12-01)
 - `analysis/R/FoldRSA_`, `Alignment_`, `Alignment12_`, `SingleTrialRSA_RuleFamily_Simulate.R` copied from proj_rule_seq and
-  proj_conj_eegmri on 2026-12-01, only their paths changed; their local functions (`is.nanM`, `simulate`,
+  proj_conj_eegmri on 2026-12-01, only their paths changed (and, 2026-12-03, RuleFamily's probabilities taken at the
+  chosen lambda only, unlike its original); their local functions (`is.nanM`, `simulate`,
   `fit`) came with them. `analysis/R/SingleTrialRSA_ClassSize_Simulate.R` is a generic form of proj_rule_seq's ClassSize
   simulation, written 2026-12-01 (PI), its trials made rather than read from AR
 - Lab library functions this project added (2026-12-01, PI's OK, from proj_dist_hold's `alignment_sim_lib.R`):
