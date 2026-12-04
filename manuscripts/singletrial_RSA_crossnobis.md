@@ -345,11 +345,14 @@ it returns both, and costs SRMAP almost nothing where there is no family (t 6.5 
 RULE some (15.1 to 10.9). At equal strength SRMAP's t (6.5) is a third to a half of the other models'
 (15 to 19, as the record gives them), since SRMAP contrasts one class with one class.
 
-These numbers average each trial's probabilities over all three lambdas of caret's pda grid (0, 1e-4
+The first run averaged each trial's probabilities over all three lambdas of caret's pda grid (0, 1e-4
 and 0.1), which `savePredictions = TRUE` keeps, rather than taking the chosen lambda alone as
-`summary_decode()` does (the original script's line 56; found 2026-12-03). The copy here takes the
-chosen lambda since 2026-12-03; the original and its output are unchanged, so the table stands until
-proj_conj_eegmri runs it again.
+`summary_decode()` does (the original script's line 56; found 2026-12-03). proj_conj_eegmri fixed the
+original and ran it again the same day at the chosen lambda, with the same seed
+(`sim_rule_family_bestlambda_noise2.5.csv`). Over all 170 rows (scenario, fit and replicate) the
+accuracy is identical, and the weights differ by at most 4.2e-5 and the t by at most 1.6e-4, so the
+table holds for either. Probably, with 2000 trials against a few dozen features, the three lambdas
+barely change the probabilities; the run does not save which lambda was chosen, so this is unchecked.
 
 ### 4. Folds by trial leak slow drift into conjunction weights
 
