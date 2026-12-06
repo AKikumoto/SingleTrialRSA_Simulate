@@ -32,41 +32,56 @@ structure, as a function of noise and the number of trials.
 
 ## How It Works
 
-The research calibrates the single-trial RSA weights under known ground truth, so that the
-conjunction weights seen in EEG can be read against what pure feature codes and conjunctive
-codes produce at the experiments' trial counts and noise. Why it matters is not written yet.
-The approach generates trials from RSA model matrices with noise, decodes them with
-cross-validation, regresses the single-trial similarity structure on the models, and repeats
-this over noise levels and trial counts.
+Single-trial RSA (Kikumoto & Mayr, 2020) asks whether EEG carries a conjunctive code of rule,
+stimulus and response beyond the codes of each feature. A decoder is trained, with cross-validation,
+on classes that combine the features, and gives every held-out trial a probability for each class.
+Each trial's vector of log probabilities (logit probabilities in the 2020 paper) is then regressed on
+model matrices, one for each feature and one for their conjunction, so every trial gets a weight for
+every model.
 
-The model matrices code rule, stimulus, response and their conjunctions for the conjunction
-tasks of the credit and error studies, their position variants, the target-distractor task and
-the Simon task. An expanded task space adds a factor nobody cares about (odd versus even
-trials, for instance), so that the classification becomes 18-way instead of 9-way and the
-conjunction model stops being the identity matrix, no longer equivalent to the target label.
-The steps are those the lab applies to EEG, with the similarity structure built from the
-decoder's log probabilities (logit-transformed in the 2020 paper). The regression weights say how
-much conjunction signal the procedure can recover, and whether it leaks between features.
+This repository simulates the procedure from an RSA design. The design's model matrices, one per
+feature or conjunction, set the structure of trial-by-trial patterns; noise is added, and the
+patterns go through the steps the lab applies to EEG: the cross-validated decoder, the log
+probabilities and the per-trial regression. Because the truth is known, the weights show what the
+procedure recovers: how much of each model's signal survives a given noise level and trial count,
+whether a weight appears for a code the data do not have, and whether weight leaks from one model to
+another. A design can thus be checked before an experiment, and the procedure's own choices (the
+class space, the folds, how probabilities are averaged) can be tested the same way.
 
-Single-trial RSA on the log probabilities of a linear discriminant decoder is RSA on single-trial
-crossnobis distances (Walther et al., 2016): each log probability is, up to a term shared by all
-classes, minus half the trial's squared Mahalanobis distance to that class's training centroid
-(`manuscripts/singletrial_RSA_crossnobis.md`, which derives it). Whether a property is a strength or
-a weakness depends on what the method is set against, and three alternatives answer the same
-questions: condition-level crossnobis RSA, a decoder for each feature, and single-trial crossnobis
-computed directly from the training means and a shrinkage covariance, with no decoder. The note gives
-each point with its evidence and what helps against it.
+With a decoder of the linear discriminant family, the weights measure distances. Each log
+probability is, up to a term shared by all classes, minus half the trial's squared Mahalanobis
+distance to that class's training centroid, so the method is RSA on single-trial crossnobis
+distances (Walther et al., 2016; derived in `manuscripts/singletrial_RSA_crossnobis.md`). The
+identity breaks when (1) the decoder is not of that family (an SVM, a random forest, or multinomial
+logistic regression, which is linear but not Mahalanobis); (2) the logit replaces the log; (3) the
+log is taken of probabilities averaged over the repeats of the cross-validation rather than averaged
+itself; (4) zero probabilities are floored, which caps the largest distances; or (5) the priors
+differ between classes, which adds their log to each class. With a penalty, as in penalized
+discriminant analysis, the distance is in the penalized metric, chosen anew with the penalty.
+
+Two problems bias the weights. First, a model that equals the decoder's label, as the conjunction
+model does when the classes are the conjunctions, also measures how well the trial fits its own
+label, so conjunction weights appear without a conjunctive code. Adding a factor of no interest, such
+as odd versus even trials, doubles the classes so that the conjunction model is no longer the label
+(Supplementary Information of Kikumoto, Sameshima & Mayr, 2022). Second, the steps between the
+distances and the regression, from the 2020 paper's logit scale to how probabilities are averaged
+and floored, shift the weights.
+
+Three other methods answer the same questions: decoding each task feature independently,
+condition-level (averaged) crossnobis RSA, and single-trial crossnobis computed directly from the
+training means and a shrinkage covariance, with no decoder. The table sets the method against each; the note gives the evidence for every point and
+what helps against it.
 
 | Compared with | Pro | Con |
 |---|---|---|
-| Condition-level crossnobis RSA | A value for every trial, to relate to RT, accuracy or another signal | A model equal to the decoder's label measures the trial's fit to its own label; the expanded class space fixes it |
+| Decoding with independent task features | One decoder and one metric for every model, so coefficients compare across features | More classes leave fewer trials per class than a decoder of one feature, which pools them |
+| | Joint regression separates a pure rule code from rule information carried by a conjunctive code | Only structure that is a function of the decoder's classes can be tested |
+| | Models added after decoding, without retraining | |
+| Condition-level (averaged) crossnobis | A value for every trial, to relate to RT, accuracy or another signal | A model equal to the decoder's label measures the trial's fit to its own label; the expanded class space fixes it |
 | | Trial history and trial-level covariates, such as overall decodability, in mixed-effects models | Every coefficient carries the trial's signal-to-noise |
 | | One decoder for all trials; subsets (congruent, errors, early trials) compared afterwards, without splitting the data | An offset shared by all trials biases mean coefficients where centroid norms differ, and means over a subset of classes mix in the alignment between axes |
 | | Error trials read with a decoder trained on correct ones | Needs a decoder of the LDA family, and a single trial's values are noisy |
-| A decoder for each feature | One decoder and one metric for every model, so coefficients compare across features | More classes leave fewer trials per class than a decoder of one feature, which pools them |
-| | Joint regression separates a pure rule code from rule information carried by a conjunctive code | Only structure that is a function of the decoder's classes can be tested |
-| | Models added after decoding, without retraining | |
-| Single-trial crossnobis computed directly | Comes with the decoding outputs, in the metric of the decoding reported beside it | A round trip through probabilities: the log of their mean, the floor for zeros, the priors (fixable, below) |
+| Single-trial crossnobis | Comes with the decoding outputs, in the metric of the decoding reported beside it | A round trip through probabilities: the log of their mean, the floor for zeros, the priors (fixable, below) |
 | | The decoder's K - 1 discriminant dimensions may give less noisy distances when features outnumber trials (not checked) | The metric moves with the penalty chosen per subject, time and fold; a fold at the penalty's upper bound measures almost nothing |
 
 Three more weaknesses are shared with any cross-validated decoding or regression-based RSA, so they
@@ -84,9 +99,6 @@ and lists the known issues of Kikumoto & Mayr (2020), the logit scale among them
 
 ```text
 proj_rsa_sim/
-├── protocol/
-│   ├── DESIGN_proj_rsa_sim.md                       the aim
-│   └── PROTOCOL_proj_rsa_sim.md                     inputs and outputs; there is no session
 ├── analysis/
 │   ├── R/
 │   │   ├── Conj_Sim_Envs.R                          functions the simulations share
@@ -105,8 +117,7 @@ proj_rsa_sim/
 │   │       └── Conjunction_Simulate_F.R             CONJ_v1, not here, CONJ/ the nearest; 2024-07
 │   └── configs/rsa_models/                          the seven model sets
 │       └── CONJ/, PTSRCONJ_E/, TDSCONJ/             model sets no script here reads (CONJ/CONJ_M.txt is not the 2024 matrix)
-├── manuscripts/singletrial_RSA_crossnobis.md        log-probability RSA as crossnobis; strengths, weaknesses, findings from other projects
-└── scratch/PLAN_REFACTOR.md                         the migration plan, tracked while the migration lasts
+└── manuscripts/singletrial_RSA_crossnobis.md        log-probability RSA as crossnobis; strengths, weaknesses, findings from other projects
 ```
 
 ## Data
@@ -127,14 +138,3 @@ Rscript R/SingleTrialRSA_PTSRCONJ_Simulate.R
 ```
 
 The software, the setup and the run order are in `analysis/configs/DEPENDENCIES.md`.
-
-## Lab records
-
-| | |
-|---|---|
-| Slug | `proj_rsa_sim`: the Notion tag; no Slack channel, no Box folder |
-| Notion | https://app.notion.com/p/3f14e7ead438819fb4adef829d253bc5 |
-| GitHub | https://github.com/AKikumoto/SingleTrialRSA_Simulate (private; `SingleTrial_DecodeEncode_RSA` until 2026-10-06): this folder's repository, with the history of the 2023 to 2025 copy of the scripts that lived there. Its branch `mcf` (Michael Freund, 2024-07, three commits, never merged) holds a function-based rewrite (`utils.R`, `params.R`, `example.R`: simulation of single-trial RSA against an encoding approach), left as it is (PI, 2026-10-07) |
-| Run package | None: this project runs no task. The lab keeps a reference copy in `CFDLab_projects/resources/Simulation/SingleTrialRSA/` |
-| Before | Dropbox `w_SCRIPTS/P.MethodTest/SingleTrial_DecodeEncode_RSA_Simulate/`, where it ran on the PI's machine from 2020 to 2025; moved here whole on 2026-10-06, and that folder was deleted on 2026-11-04 |
-| Flow | Nothing goes to a rig or to Box. The reference copy is refreshed from `analysis/` by hand |

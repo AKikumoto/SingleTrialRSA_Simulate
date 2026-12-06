@@ -1,14 +1,16 @@
-# Data never lives in git: Box holds it, and data/ here is a copy of the sessions needed
-data/*
-!data/.gitkeep
+# The lab's own files: kept on Dropbox, out of the public repository (PI, 2026-12-06)
+/CLAUDE.md
+/data/
+/info/
+/protocol/
+/scratch/
+/task/
+
+# Data never lives in git
 *.eeg
 *.vhdr
 *.vmrk
 *.edf
-
-# Copies of what is written on Box, refreshed together with data/
-protocol/RUNSHEET_*.md
-info/SYNC_*.md
 
 # What the code computes and can compute again; each folder's PROVENANCE.md (what was run
 # and what it was checked against) is tracked
@@ -16,13 +18,6 @@ analysis/derivatives/**
 !analysis/derivatives/**/
 !analysis/derivatives/.gitkeep
 !analysis/derivatives/**/PROVENANCE.md
-
-# Trial and error; the plan and the results are tracked
-scratch/*
-!scratch/.gitkeep
-!scratch/PLAN.md
-!scratch/RESULTS.md
-!scratch/PLAN_REFACTOR.md
 
 # This machine's paths, and how a cluster starts R and MATLAB; the examples are tracked
 analysis/configs/paths_local.*

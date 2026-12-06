@@ -92,78 +92,127 @@ between condition means estimated in independent partitions; decoding each featu
 its own; and single-trial crossnobis computed directly, as each held-out trial's Mahalanobis distance
 to the training means of the classes under a shrinkage estimate of the noise covariance, with no
 decoder. The method is the last of these with a decoder's metric and a round trip through
-probabilities. What all of them share, and what can be fixed within the method, follow the three
-comparisons.
+probabilities. After the three comparisons come the weaknesses all of them share, and those that can
+be fixed within the method.
 
 ### Against condition-level crossnobis RSA
 
-Strengths:
-- A value for every trial, to relate to RT, accuracy or another signal recorded with it
-- Trial history (the previous trial, switch or repeat, position in a block) as trial-level predictors
-- Trial-level covariates, such as the trial's overall decodability, in mixed-effects models
-- One decoder trained on all trials, and subsets compared afterwards (congruent and incongruent,
-  correct and error, early and late), where condition-level distances need the data split first
-- Error trials read with a decoder trained on correct ones
+Against condition-level crossnobis RSA, the method's strength is a value for every trial, which can be
+related to RT, accuracy or any other signal recorded with that trial. Trial history (the previous
+trial, a switch or a repeat, the position in a block) then enters as trial-level predictors, and
+trial-level covariates, such as the trial's overall decodability, enter mixed-effects models. Because
+one decoder is trained on all trials, subsets can be compared afterwards (congruent and incongruent,
+correct and error, early and late), whereas condition-level distances need the data split first; in
+the same way, error trials can be read with a decoder trained on correct ones.
 
-| Weakness | What it does | What helps |
-|---|---|---|
-| Circularity with the decoder's label | A model equal to the identity of the decoder's classes, or close to it, also measures how well the trial fits its own label, which tracks the trial's signal-to-noise; condition-level RSA leaves the diagonal out | Expand the class space with a factor of no interest (for example odd versus even trials), so that the model of interest is no longer the label (the `_Expand` scripts) |
-| Trial signal-to-noise | On a trial with stronger signal every coefficient grows in proportion to its mean, so the models' trial-wise values are correlated, and a high-dimensional code (every contrast equally strong) cannot be told from an explicit code of the most specific model | Overall decodability of the trial as a covariate in trial-level models; the Gram diagonal for the mean structure |
-| An offset shared by all trials | $-\tfrac12 \lVert m_j - \bar m \rVert^2_{\tilde\Sigma^{-1}} + \log \pi_j$ enters every trial's vector, is not removed by the per-trial intercept, and biases mean coefficients when centroid norms differ (unequal priors, unbalanced designs, or factor axes that are aligned) | Equal priors (down-sampling in training); centring each class column over all trials before the per-trial regression (not yet tested) |
-| Subset means mix in alignment | Averaging coefficients over the trials of some true classes only (for example congruent trials) adds, through the offset above, terms from the alignment between factor axes (derived, not yet checked numerically) | Interpret subset differences with the Gram matrix, or column-centre as above |
-| A decoder of the LDA family is required | Condition-level crossnobis needs no decoder; here only classes that share a Gaussian covariance give log probabilities that are distances. SVM or random-forest probabilities carry no such geometry, and multinomial logistic regression is linear but not Mahalanobis | Keep LDA or penalized discriminant analysis in the first step, or compute the distances directly |
-| Noisy single values | One side of each distance is a single trial, so a trial's values are far noisier than a distance between condition means | Averages over trials, or trial-level models with enough trials |
+These single-trial values come at a cost, and the first two costs come from the trial's own label. A
+model equal to the identity of the decoder's classes, or close to it, also measures how well the
+trial fits its own label, which tracks the trial's signal-to-noise; condition-level RSA avoids this
+circularity by leaving the diagonal out. Expanding the class space with a factor of no interest (for
+example odd versus even trials) helps, because the model of interest is then no longer the label (the
+`_Expand` scripts). The trial's signal-to-noise also causes a broader problem. On a trial with
+stronger signal every coefficient grows in proportion to its mean, so the models' trial-wise values
+are correlated, and a high-dimensional code, in which every contrast is equally strong, cannot be told
+from an explicit code of the most specific model. Two things help: the trial's overall decodability as
+a covariate in trial-level models, and, for the mean structure, the Gram diagonal.
+
+A third cost is an offset shared by all trials. The term
+$-\tfrac12 \lVert m_j - \bar m \rVert^2_{\tilde\Sigma^{-1}} + \log \pi_j$ enters every trial's vector
+and is not removed by the per-trial intercept, so it biases mean coefficients when centroid norms
+differ, as they do with unequal priors, unbalanced designs or factor axes that are aligned. Equal
+priors, by down-sampling in training, help; so might centring each class column over all trials before
+the per-trial regression, which has not yet been tested. The same offset makes subset means mix in
+alignment: averaging coefficients over the trials of some true classes only (for example the
+congruent trials) adds terms from the alignment between factor axes. This is derived but not yet
+checked numerically; subset differences are therefore best interpreted with the Gram matrix, or after
+the column-centring above.
+
+The method also requires a decoder of the LDA family. Condition-level crossnobis needs no decoder,
+whereas here only classes that share a Gaussian covariance give log probabilities that are distances:
+SVM or random-forest probabilities carry no such geometry, and multinomial logistic regression is
+linear but not Mahalanobis. The first step must therefore stay LDA or penalized discriminant analysis,
+unless the distances are computed directly. Finally, one side of each distance is a single trial, so a
+trial's values are far noisier than a distance between condition means; averages over trials, or
+trial-level models with enough trials, compensate for this.
 
 ### Against decoding each feature separately
 
-Strengths:
-- One decoder and one metric for every model, so coefficients compare across features
-- Joint regression separates a pure rule code from rule information carried by a conjunctive code,
-  which a decoder of the rule alone also reads
-- Models added after decoding, without retraining, as long as they are functions of the class labels
-- Several models fitted at once; with $M + 1 < K$ each trial also has residual variance and hence
-  standard errors
+Against decoding each feature with a decoder of its own, the method's strength is that one decoder
+and one metric serve every model, so coefficients compare across features. Joint regression also
+separates a pure rule code from rule information carried by a conjunctive code, which a decoder of the
+rule alone would read as well. Models can be added after decoding, without retraining, as long as they
+are functions of the class labels, and several models are fitted at once; with $M + 1 < K$ each trial
+also has residual variance and hence standard errors.
 
-| Weakness | What it does | What helps |
-|---|---|---|
-| Fewer trials per class | The decoder of the full design has more classes than a decoder of one feature, which pools the trials of the others, so its centroids are noisier and its regularization stronger | Choose the class design for the models needed; expand the class space only where the circularity requires it |
-| Only functions of the classes | Only structure that is a function of the decoder's classes can be seen, so the class design fixes what can be tested | Plan the class design with the models |
+The price is paid in trials and in what can be tested. The decoder of the full design has more classes
+than a decoder of one feature, which pools the trials of the other features, so its centroids are
+noisier and its regularization stronger. The class design should therefore be chosen for the models
+needed, and the class space expanded only where the circularity requires it. Moreover, only structure
+that is a function of the decoder's classes can be seen, so the class design fixes what can be tested
+and has to be planned together with the models.
 
 ### Against single-trial crossnobis computed directly
 
-Strengths, the last two not checked:
-- It comes with the decoding outputs, in the metric of the decoding reported beside it
-- The decoder's $K - 1$ discriminant dimensions may make the distances less noisy when the features
-  outnumber the trials of a class
-- The penalty, chosen per subject and time, adapts the metric to the signal-to-noise; its other side
-  is the second weakness below
+Against single-trial crossnobis computed directly, the method offers three strengths, the last two
+not checked. It comes with the decoding outputs, in the metric of the decoding reported beside it. The
+decoder's $K - 1$ discriminant dimensions may make the distances less noisy when the features
+outnumber the trials of a class. And the penalty, chosen per subject and time, adapts the metric to
+the signal-to-noise, although its other side is the second weakness below.
 
-| Weakness | What it does | What helps |
-|---|---|---|
-| A round trip through probabilities | The log of probabilities averaged over repeats, the floor for zero probabilities, and the priors enter between the distances and the regression; none arises when the distances are computed directly | Fixable within the method (below) |
-| A metric that moves with the penalty | The penalty, and hence the metric and the scale of every coefficient, is chosen per subject, time and fold; a fold at the upper bound of the penalty measures almost nothing (pda or lda) | LDA where the features are few; a fixed penalty or a shrinkage estimate where they are many; cosines, which do not depend on the scale |
+The direct computation, in turn, avoids two weaknesses. The first is a round trip through
+probabilities: the log of probabilities averaged over repeats, the floor for zero probabilities and
+the priors all enter between the distances and the regression, and none of them arises when the
+distances are computed directly; each can be fixed within the method (below). The second is a metric
+that moves with the penalty. The penalty, and with it the metric and the scale of every coefficient,
+is chosen per subject, time and fold, and a fold at the upper bound of the penalty measures almost
+nothing (pda or lda). LDA where the features are few, a fixed penalty or a shrinkage estimate where
+they are many, and cosines, which do not depend on the scale, all help.
 
 A simulation that sets the two side by side, on the same data and with the same folds, is a candidate
 to propose; it would test the two unchecked strengths.
 
 ### Shared with any cross-validated decoding or regression-based RSA
 
-These are not reasons to prefer one method over another, but each one has bitten a lab analysis.
-
-| Weakness | What it does | What helps |
-|---|---|---|
-| Nested models measure relative strength | When feature models are nested in conjunction models, a coefficient is the difference between a contrast and the contrasts that contain it; when every contrast is equally strong, only the most specific model carries weight | Orthogonal factorial contrasts, or the strength of each contrast read directly as the diagonal of the cross-validated Gram matrix of the factor axes |
-| Factors left out of the models | A factor the data code but the models do not moves its weight onto the models correlated with it: a rule-family code made the stimulus-response conjunction weight negative and RULE's three times its size (Findings from other projects, 3) | Model every factor the design varies, wanted or not; a random control vector in its place does not help |
-| Folds by trial and slow drift | Random folds by trial put trials of one block or episode in both training and test, so slow drift decodes whatever that block makes frequent, and it shows as conjunction or action weight (Findings, 4) | Folds of whole blocks or episodes (`groupV` in `preprop_decode`), at the price of detecting only what is not specific to an episode |
+Three weaknesses are shared with any cross-validated decoding or regression-based RSA. They are no
+reason to prefer one method over another, but each one has bitten a lab analysis. First, nested models
+measure relative strength. When feature models are nested in conjunction models, a coefficient is the
+difference between a contrast and the contrasts that contain it, and when every contrast is equally
+strong, only the most specific model carries weight. Orthogonal factorial contrasts avoid this, as
+does reading the strength of each contrast directly as the diagonal of the cross-validated Gram matrix
+of the factor axes. Second, a factor the data code but the models leave out moves its weight onto the
+models correlated with it: a rule-family code made the stimulus-response conjunction weight negative
+and RULE's three times its size (Findings from other projects, 3). Every factor the design varies has
+to be modelled, wanted or not; a random control vector in its place does not help. Third, random folds
+by trial put trials of one block or episode in both training and test, so slow drift decodes whatever
+that block makes frequent, and it shows as conjunction or action weight (Findings, 4). Folds of whole
+blocks or episodes (`groupV` in `preprop_decode`) prevent this, at the price of detecting only what is
+not specific to an episode.
 
 ### Fixable within the method
 
-| Weakness | What it does | What helps |
-|---|---|---|
-| The log of the mean probability | Probabilities averaged over cross-validation repetitions before the logarithm (A) do more than make the identity approximate: with folds of whole blocks they push every model tied to the blocks negative (RULE by 0.05 to 0.09 in a simulation), give false negative overlaps in the alignment measure, and shrink every coefficient once there is signal (Findings, 1); where classes differ in trials, down-sampling makes the larger classes' probabilities vary and A favours them, by 0.1 per 10 trials in AR (Findings, 5) | The mean of the per-repetition log probabilities (B), unbiased with any folds and any balancing; `summary_decode(..., GEO = TRUE)` in `basic_lib.R` (2026-12-01) gives it, as the geometric mean renormalized per trial, whose log differs from B by a constant per trial that the per-trial intercept removes (derived); with A, folds of block sets (`setV` in `preprop_decode`), each holding out one block of every class, and a balanced subset drawn once rather than in every repeat |
-| The floor for zero probabilities | It caps the distances of the most confident trials, compressing the very trials with the strongest signal; where LDA's probabilities saturate it reverses the order of the farthest classes (pda or lda) | Log probabilities from the discriminant variates rather than from floored probabilities; otherwise a floor far below the probabilities that occur |
-| Unequal priors | $\log \pi_j$ joins the offset shared by all trials | Equal priors, by down-sampling in training |
-| Coefficient or t per trial | The per-trial t exists only with residual degrees of freedom, is heavy-tailed with the one or two a design usually leaves, and is not linear in the trial's pattern (Coefficient or t) | Summarize the coefficient; where t is used, take its median and keep the coefficient beside it |
+Four weaknesses can be fixed within the method. The first is the log of the mean probability.
+Averaging probabilities over cross-validation repetitions before the logarithm (A) does more than make
+the identity approximate: with folds of whole blocks it pushes every model tied to the blocks negative
+(RULE by 0.05 to 0.09 in a simulation), gives false negative overlaps in the alignment measure, and
+shrinks every coefficient once there is signal (Findings, 1). Where classes differ in trials,
+down-sampling makes the larger classes' probabilities vary, and A favours them, by 0.1 per 10 trials in
+AR (Findings, 5). The fix is the mean of the per-repetition log probabilities (B), unbiased with any
+folds and any balancing. `summary_decode(..., GEO = TRUE)` in `basic_lib.R` (2026-12-01) gives it as
+the geometric mean renormalized per trial, whose log differs from B by a constant per trial that the
+per-trial intercept removes (derived). Where A is kept, folds of block sets (`setV` in
+`preprop_decode`), each holding out one block of every class, and a balanced subset drawn once rather
+than in every repeat both help.
+
+The second is the floor for zero probabilities. It caps the distances of the most confident trials,
+compressing the very trials with the strongest signal, and where LDA's probabilities saturate it
+reverses the order of the farthest classes (pda or lda). Log probabilities from the discriminant
+variates avoid the floor; failing that, a floor far below the probabilities that occur keeps it out of
+the way. The third, unequal priors, adds $\log \pi_j$ to the offset shared by all trials, which equal
+priors, by down-sampling in training, remove. The last is the choice between the coefficient and the
+t per trial. The per-trial t exists only with residual degrees of freedom, is heavy-tailed with the
+one or two a design usually leaves, and is not linear in the trial's pattern (Coefficient or t). The
+coefficient should therefore be summarized; where t is used, its median should be taken, with the
+coefficient kept beside it.
 
 ## Extension: the alignment of coding axes
 
