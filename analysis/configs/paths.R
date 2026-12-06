@@ -4,7 +4,9 @@
 #   source(file.path(Dir_M, "configs", "paths.R"))
 # Places outside the project (the lab's R libraries, an atlas folder) come from
 # configs/paths_local.R (untracked; copy paths_local.example.R). Without one, ../../lib_R is tried
-# for the libraries, which is right inside a CFDLab_projects clone.
+# for the libraries, which is right inside a CFDLab_projects clone. Where neither finds them (a clone
+# of the public repository), lib_R/ here is used: the functions the scripts call, copied verbatim from
+# the lab's files (2026-12-06, PI).
 if (!exists("Dir_M")) Dir_M <- getwd()
 .paths_local <- file.path(Dir_M, "configs", "paths_local.R")
 if (file.exists(.paths_local)) {
@@ -14,7 +16,8 @@ if (file.exists(.paths_local)) {
 }
 rm(.paths_local)
 if (!file.exists(file.path(Dir_R, "basic_lib.R"))) {
-  stop("lib_R not found at ", Dir_R, ": write configs/paths_local.R (see configs/paths_local.example.R)")
+  message("The lab's lib_R is not at ", Dir_R, "; using the copy in lib_R/ (see its files' headers)")
+  Dir_R <- file.path(Dir_M, "lib_R")
 }
 
 # The standard places, the same in every project

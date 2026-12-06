@@ -143,6 +143,7 @@ proj_rsa_sim/
 │   │   └── z_legacy/                                the two earlier versions, kept and not run: their model sets are gone
 │   │       ├── Conjunction_Simulate.R               CONJ_v2, in the old HAL2017_BI folder; 2020-10
 │   │       └── Conjunction_Simulate_F.R             CONJ_v1, not here, CONJ/ the nearest; 2024-07
+│   ├── lib_R/                                       the lab's functions the scripts call, copied verbatim; used outside the lab
 │   └── configs/rsa_models/                          the seven model sets
 │       └── CONJ/, PTSRCONJ_E/, TDSCONJ/             model sets no script here reads (CONJ/CONJ_M.txt is not the 2024 matrix)
 └── manuscripts/singletrial_RSA_crossnobis.md        log-probability RSA as crossnobis; strengths, weaknesses, findings from other projects
@@ -165,7 +166,8 @@ Rscript R/SingleTrialRSA_SIMON_Simulate.R
 Rscript R/SingleTrialRSA_PTSRCONJ_Simulate.R
 ```
 
-The software, the setup and the run order are in `analysis/configs/DEPENDENCIES.md`.
+Outside the lab, the scripts take the lab's functions they call from `analysis/lib_R/`. The
+software, the setup and the run order are in `analysis/configs/DEPENDENCIES.md`.
 
 ## FAQ and Common Issues I Experienced
 
