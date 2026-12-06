@@ -70,8 +70,25 @@ The weights shift when:
 - class priors differ, adding their log to each class
 
 Three of these are fixed within the method: average the log probabilities over the repeats, not the
-probabilities (`summary_decode()`'s `GEO` option); take log probabilities from the discriminant
-variates rather than from floored probabilities; and equalize priors by down-sampling.
+probabilities; take log probabilities from the discriminant variates rather than from floored
+probabilities; and equalize priors by down-sampling.
+
+### Compared with other methods
+
+| Compared with | Pro | Con |
+|---|---|---|
+| Decoding with independent task features | One decoder and one metric for every model, so coefficients compare across features | More classes leave fewer trials per class than a decoder of one feature, which pools them |
+| | Joint regression separates a pure rule code from rule information carried by a conjunctive code | Only structure that is a function of the decoder's classes can be tested |
+| | Models added after decoding, without retraining | |
+| Condition-level (averaged) crossnobis | A value for every trial, to relate to RT, accuracy or another signal | A model equal to the decoder's label measures the trial's fit to its own label; the expanded class space fixes it |
+| | Trial history and trial-level covariates, such as overall decodability, in mixed-effects models | Every coefficient carries the trial's signal-to-noise |
+| | One decoder for all trials; subsets (congruent, errors, early trials) compared afterwards, without splitting the data | An offset shared by all trials biases mean coefficients where centroid norms differ, and means over a subset of classes mix in the alignment between axes |
+| | Error trials read with a decoder trained on correct ones | Needs a decoder of the LDA family, and a single trial's values are noisy |
+| Single-trial crossnobis, no decoder | Comes with the decoding outputs, in the metric of the decoding reported beside it | A round trip through probabilities: the log of their mean, the floor for zeros, the priors (fixable, above) |
+| | The decoder's K - 1 discriminant dimensions may give less noisy distances when features outnumber trials (not checked) | The metric moves with the penalty chosen per subject, time and fold; a fold at the penalty's upper bound measures almost nothing |
+
+The note gives the evidence for each point, compares pda with LDA and lists the known issues of
+Kikumoto & Mayr (2020).
 
 ### Other known issues
 
@@ -105,23 +122,6 @@ specific to a block.
 
 The per-trial t needs residual degrees of freedom, is heavy-tailed with the one or two a design
 usually leaves, and is not linear in the trial's pattern; the coefficient is the one to summarize.
-
-### Compared with other methods
-
-| Compared with | Pro | Con |
-|---|---|---|
-| Decoding with independent task features | One decoder and one metric for every model, so coefficients compare across features | More classes leave fewer trials per class than a decoder of one feature, which pools them |
-| | Joint regression separates a pure rule code from rule information carried by a conjunctive code | Only structure that is a function of the decoder's classes can be tested |
-| | Models added after decoding, without retraining | |
-| Condition-level (averaged) crossnobis | A value for every trial, to relate to RT, accuracy or another signal | A model equal to the decoder's label measures the trial's fit to its own label; the expanded class space fixes it |
-| | Trial history and trial-level covariates, such as overall decodability, in mixed-effects models | Every coefficient carries the trial's signal-to-noise |
-| | One decoder for all trials; subsets (congruent, errors, early trials) compared afterwards, without splitting the data | An offset shared by all trials biases mean coefficients where centroid norms differ, and means over a subset of classes mix in the alignment between axes |
-| | Error trials read with a decoder trained on correct ones | Needs a decoder of the LDA family, and a single trial's values are noisy |
-| Single-trial crossnobis, no decoder | Comes with the decoding outputs, in the metric of the decoding reported beside it | A round trip through probabilities: the log of their mean, the floor for zeros, the priors (fixable, above) |
-| | The decoder's K - 1 discriminant dimensions may give less noisy distances when features outnumber trials (not checked) | The metric moves with the penalty chosen per subject, time and fold; a fold at the penalty's upper bound measures almost nothing |
-
-The note gives the evidence for each point, compares pda with LDA and lists the known issues of
-Kikumoto & Mayr (2020).
 
 ## Project Structure
 
