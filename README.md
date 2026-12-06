@@ -39,38 +39,74 @@ Each trial's vector of log probabilities (logit probabilities in the 2020 paper)
 model matrices, one for each feature and one for their conjunction, so every trial gets a weight for
 every model.
 
-This repository simulates the procedure from an RSA design. The design's model matrices, one per
-feature or conjunction, set the structure of trial-by-trial patterns; noise is added, and the
-patterns go through the steps the lab applies to EEG: the cross-validated decoder, the log
-probabilities and the per-trial regression. Because the truth is known, the weights show what the
-procedure recovers: how much of each model's signal survives a given noise level and trial count,
-whether a weight appears for a code the data do not have, and whether weight leaks from one model to
-another. A design can thus be checked before an experiment, and the procedure's own choices (the
-class space, the folds, how probabilities are averaged) can be tested the same way.
+This repository simulates the procedure for any RSA design. Model matrices, one per factor or
+combination of factors, set the structure of simulated trials; noise is added, and the trials go
+through the decoder, the log probabilities and the per-trial regression. Because the truth is known,
+a design can be checked before any data are collected.
 
-With a decoder of the linear discriminant family, the weights measure distances. Each log
-probability is, up to a term shared by all classes, minus half the trial's squared Mahalanobis
-distance to that class's training centroid, so the method is RSA on single-trial crossnobis
-distances (Walther et al., 2016; derived in `manuscripts/singletrial_RSA_crossnobis.md`). The
-identity breaks when (1) the decoder is not of that family (an SVM, a random forest, or multinomial
-logistic regression, which is linear but not Mahalanobis); (2) the logit replaces the log; (3) the
-log is taken of probabilities averaged over the repeats of the cross-validation rather than averaged
-itself; (4) zero probabilities are floored, which caps the largest distances; or (5) the priors
-differ between classes, which adds their log to each class. With a penalty, as in penalized
-discriminant analysis, the distance is in the penalized metric, chosen anew with the penalty.
+### What the simulation shows
 
-Two problems bias the weights. First, a model that equals the decoder's label, as the conjunction
-model does when the classes are the conjunctions, also measures how well the trial fits its own
-label, so conjunction weights appear without a conjunctive code. Adding a factor of no interest, such
-as odd versus even trials, doubles the classes so that the conjunction model is no longer the label
-(Supplementary Information of Kikumoto, Sameshima & Mayr, 2022). Second, the steps between the
-distances and the regression, from the 2020 paper's logit scale to how probabilities are averaged
-and floored, shift the weights.
+- how much of each model's signal survives the noise and trial count
+- whether a model gains weight the data do not carry
+- whether weight leaks from one model to another
+- how the class space, folds and averaging change all three
 
-Three other methods answer the same questions: decoding each task feature independently,
-condition-level (averaged) crossnobis RSA, and single-trial crossnobis computed directly from the
-training means and a shrinkage covariance, with no decoder. The table sets the method against each; the note gives the evidence for every point and
-what helps against it.
+### Log probabilities as single-trial crossnobis
+
+With a decoder of the linear discriminant family, each log probability is, up to a term shared by
+all classes, minus half the trial's squared Mahalanobis distance to that class's training centroid
+(in the penalized metric, when the decoder has a penalty). The method is therefore RSA on
+single-trial crossnobis distances (Walther et al., 2016; derived in
+`manuscripts/singletrial_RSA_crossnobis.md`).
+
+### When the identity breaks
+
+The weights shift when:
+
+- the decoder is outside that family (SVM, random forest, multinomial logit)
+- the logit replaces the log
+- probabilities, not their logs, are averaged over repeats
+- zero probabilities are floored, capping the largest distances
+- class priors differ, adding their log to each class
+
+Three of these are fixed within the method: average the log probabilities over the repeats, not the
+probabilities (`summary_decode()`'s `GEO` option); take log probabilities from the discriminant
+variates rather than from floored probabilities; and equalize priors by down-sampling.
+
+### Other known issues
+
+#### A model equal to the decoder's label
+
+Such a model measures, on each trial, how well that trial is decoded, so its trial-wise values track
+the trial's signal-to-noise. Where probabilities saturate, the floor, averaging before the log and the
+logit leave little in a trial's vector beyond its own label, and this model takes the other models'
+weight. Crossing the classes with a factor of no interest (odd versus even trials, for instance)
+keeps the conjunction model from equalling the label (Supplementary Information of Kikumoto,
+Sameshima & Mayr, 2022).
+
+#### Nested models
+
+When feature models are nested in conjunction models, a weight is the difference between a contrast
+and the contrasts that contain it; when every contrast is equally strong, only the most specific
+model carries weight.
+
+#### A factor left out of the models
+
+A factor the data carry but the models leave out moves its weight onto the models correlated with
+it, and can turn them negative. Every factor the design varies has to be modelled, wanted or not.
+
+#### Folds by trial
+
+Random folds by trial put trials of one block in both training and test, so slow drift shows as
+conjunction weight. Folds of whole blocks prevent it, at the price of detecting only what is not
+specific to a block.
+
+#### Coefficient or t per trial
+
+The per-trial t needs residual degrees of freedom, is heavy-tailed with the one or two a design
+usually leaves, and is not linear in the trial's pattern; the coefficient is the one to summarize.
+
+### Compared with other methods
 
 | Compared with | Pro | Con |
 |---|---|---|
@@ -81,19 +117,11 @@ what helps against it.
 | | Trial history and trial-level covariates, such as overall decodability, in mixed-effects models | Every coefficient carries the trial's signal-to-noise |
 | | One decoder for all trials; subsets (congruent, errors, early trials) compared afterwards, without splitting the data | An offset shared by all trials biases mean coefficients where centroid norms differ, and means over a subset of classes mix in the alignment between axes |
 | | Error trials read with a decoder trained on correct ones | Needs a decoder of the LDA family, and a single trial's values are noisy |
-| Single-trial crossnobis | Comes with the decoding outputs, in the metric of the decoding reported beside it | A round trip through probabilities: the log of their mean, the floor for zeros, the priors (fixable, below) |
+| Single-trial crossnobis, no decoder | Comes with the decoding outputs, in the metric of the decoding reported beside it | A round trip through probabilities: the log of their mean, the floor for zeros, the priors (fixable, above) |
 | | The decoder's K - 1 discriminant dimensions may give less noisy distances when features outnumber trials (not checked) | The metric moves with the penalty chosen per subject, time and fold; a fold at the penalty's upper bound measures almost nothing |
 
-Three more weaknesses are shared with any cross-validated decoding or regression-based RSA, so they
-are no reason to prefer one method, but each has bitten a lab analysis: nested models measure only
-relative strength; a factor left out of the models moves its weight onto correlated models; and random
-folds by trial let slow drift through as conjunction weight. Four are fixable within the method:
-average log probabilities, not probabilities, over the repeats of the cross-validation, since the
-log of averaged probabilities is biased by folds of whole blocks and, where classes differ in trials,
-favours the larger ones (`summary_decode()`'s `GEO` option does this); take log
-probabilities from the discriminant variates rather than floored probabilities; equalize priors by
-down-sampling; and summarize coefficients rather than per-trial t. The note also compares pda with LDA
-and lists the known issues of Kikumoto & Mayr (2020), the logit scale among them.
+The note gives the evidence for each point, compares pda with LDA and lists the known issues of
+Kikumoto & Mayr (2020).
 
 ## Project Structure
 
@@ -138,3 +166,46 @@ Rscript R/SingleTrialRSA_PTSRCONJ_Simulate.R
 ```
 
 The software, the setup and the run order are in `analysis/configs/DEPENDENCIES.md`.
+
+## FAQ and Common Issues I Experienced
+
+### Why do you use the t-value instead of the beta?
+
+That was my own ignorance. Use the beta, the per-trial coefficient. The per-trial t exists only when
+the fit leaves residual degrees of freedom, and with the one or two a design usually leaves it is
+heavy-tailed, so a mean of t is ruled by the trials that happen to fit best. It also divides by the
+trial's residual standard deviation, so it is not linear in the trial's pattern, and it rescales the
+models against each other. The beta is linear in the log probabilities, so averages and regressions
+over trials keep their meaning.
+
+### Why did you take the logit and then switch to the log?
+
+That was my own ignorance too. Take the log. With a decoder of the linear discriminant family, the
+log probability of each class is, up to a term shared by all classes, minus half the trial's squared
+Mahalanobis distance to that class, so the regression is on distances. The logit adds
+$-\log(1 - p)$, which grows without bound as a probability nears one: it is not a distance, it
+inflates the trial's own class, and it produces conjunction weights from decoders that read the
+features independently. The 2020 paper's results are the same with the log.
+
+### Is time-frequency analysis necessary for single-trial RSA?
+
+No. In fact, I always do both, and they often agree. But time-frequency analysis gives the decoder
+different features, so each has its pros and cons.
+
+### Isn't decoding the conjunction the same as decoding the class identity?
+
+In some designs, yes: when the classes are the conjunctions, the conjunction model is the identity
+matrix and equals the decoder's label. It differs in two cases. When the regression includes the
+other models, the conjunction weight is what a class carries beyond its features. When the
+conjunction is a submatrix of a larger class space, as with an odd-even split, each conjunction spans
+several classes and no longer equals the label.
+
+### My RSA coefficients are negative. What should I check?
+
+I would first look at the baseline period, where you expect no information. If the coefficients are
+negative there too, the cross-validation very likely drives them: with folds of whole blocks,
+averaging probabilities over the repeats before taking the log pushes the models tied to blocks below
+zero, and averaging the logs or using folds of block sets removes this. Then I would check whether the
+RSA models are correlated with each other, and simulate the design. A third factor the models leave
+out, such as difficulty, can also make coefficients negative, because its weight moves onto the
+models correlated with it.
