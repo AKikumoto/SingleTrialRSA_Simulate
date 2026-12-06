@@ -32,26 +32,27 @@ structure, as a function of noise and the number of trials.
 
 ## How It Works
 
-Single-trial RSA (Kikumoto & Mayr, 2020) asks whether EEG carries a conjunctive code of rule,
-stimulus and response beyond the codes of each feature. A decoder is trained, with cross-validation,
-on classes that combine the features, and gives every held-out trial a probability for each class.
-Each trial's vector of log probabilities (logit probabilities in the 2020 paper) is then regressed on
-model matrices, one for each feature and one for their conjunction, so every trial gets a weight for
-every model.
+Kikumoto and Mayr (2020) introduced so-called single-trial representational similarity analysis
+(RSA). In it, a decoder is trained, with cross-validation, on classes that combine the features, and
+gives every held-out trial a probability for each class. Each trial's vector of log probabilities
+(logit probabilities in the 2020 paper) is then regressed on model matrices.
+
+The framework can test, for example, whether EEG carries a conjunctive code of rule, stimulus and
+response beyond the codes of each feature, but it applies to many other task designs.
 
 This repository simulates the procedure for any RSA design. Model matrices, one per factor or
 combination of factors, set the structure of simulated trials; noise is added, and the trials go
 through the decoder, the log probabilities and the per-trial regression. Because the truth is known,
 a design can be checked before any data are collected.
 
-### What the simulation shows
+### What simulations can test
 
 - how much of each model's signal survives the noise and trial count
 - whether a model gains weight the data do not carry
 - whether weight leaks from one model to another
 - how the class space, folds and averaging change all three
 
-### Log probabilities as single-trial crossnobis
+### Relationship to other methods
 
 With a decoder of the linear discriminant family, each log probability is, up to a term shared by
 all classes, minus half the trial's squared Mahalanobis distance to that class's training centroid
@@ -59,19 +60,13 @@ all classes, minus half the trial's squared Mahalanobis distance to that class's
 single-trial crossnobis distances (Walther et al., 2016; derived in
 `manuscripts/singletrial_RSA_crossnobis.md`).
 
-### When the identity breaks
-
-The weights shift when:
+The resulting weights shift when:
 
 - the decoder is outside that family (SVM, random forest, multinomial logit)
 - the logit replaces the log
 - probabilities, not their logs, are averaged over repeats
 - zero probabilities are floored, capping the largest distances
 - class priors differ, adding their log to each class
-
-Three of these are fixed within the method: average the log probabilities over the repeats, not the
-probabilities; take log probabilities from the discriminant variates rather than from floored
-probabilities; and equalize priors by down-sampling.
 
 ### Compared with other methods
 
@@ -84,7 +79,7 @@ probabilities; and equalize priors by down-sampling.
 | | Trial history and trial-level covariates, such as overall decodability, in mixed-effects models | Every coefficient carries the trial's signal-to-noise |
 | | One decoder for all trials; subsets (congruent, errors, early trials) compared afterwards, without splitting the data | An offset shared by all trials biases mean coefficients where centroid norms differ, and means over a subset of classes mix in the alignment between axes |
 | | Error trials read with a decoder trained on correct ones | Needs a decoder of the LDA family, and a single trial's values are noisy |
-| Single-trial crossnobis, no decoder | Comes with the decoding outputs, in the metric of the decoding reported beside it | A round trip through probabilities: the log of their mean, the floor for zeros, the priors (fixable, above) |
+| Single-trial crossnobis, no decoder | Comes with the decoding outputs, in the metric of the decoding reported beside it | A round trip through probabilities: the log of their mean, the floor for zeros, the priors (fixable; see the note) |
 | | The decoder's K - 1 discriminant dimensions may give less noisy distances when features outnumber trials (not checked) | The metric moves with the penalty chosen per subject, time and fold; a fold at the penalty's upper bound measures almost nothing |
 
 The note gives the evidence for each point, compares pda with LDA and lists the known issues of
