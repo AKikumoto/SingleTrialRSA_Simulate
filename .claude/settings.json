@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/data/**)"
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/analysis/configs/lint_exempt.txt)",
+      "Edit(/analysis/configs/lint_since.txt)"
+    ]
+  }
+}
